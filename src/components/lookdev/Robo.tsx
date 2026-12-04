@@ -45,7 +45,7 @@ export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void
     // gaze follows the learner's pointer, eased; occasional curious tilt
     look.lerp(pointer, 1 - Math.pow(0.02, dt));
     if (head.current) {
-      head.current.rotation.y = -0.55 + look.x * 0.6;
+      head.current.rotation.y = look.x * 0.6;
       head.current.rotation.x = -look.y * 0.25;
       head.current.rotation.z = Math.sin(t * 0.35) > 0.85 ? 0.22 * still : THREE.MathUtils.lerp(head.current.rotation.z, 0, 0.08);
     }
@@ -62,7 +62,7 @@ export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void
     if (jet.current) jet.current.scale.y = 0.85 + Math.sin(t * 24) * 0.12 * still;
   });
 
-  return <group ref={root} position={ROBO_POS} rotation={[0, 0.25, 0]} scale={ROBO_SCALE}
+  return <group ref={root} position={ROBO_POS} rotation={[0, 0.64, 0]} scale={ROBO_SCALE}
     onClick={e => { e.stopPropagation(); onPoke(); }}
     onPointerOver={() => { document.body.style.cursor = "pointer"; }}
     onPointerOut={() => { document.body.style.cursor = ""; }}>
@@ -93,7 +93,7 @@ export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void
       <mesh material={mats.tip} position={[0.1, 0.33, 0]}><sphereGeometry args={[0.032, 12, 12]} /></mesh>
     </group>
     {line && (
-      <Html position={[0, 0.85, 0]} center distanceFactor={6} zIndexRange={[20, 0]}>
+      <Html position={[0, 0.8, 0]} center zIndexRange={[20, 0]}>
         <div className="ld-bubble" role="status">{line}</div>
       </Html>
     )}
