@@ -116,17 +116,6 @@ function GrowthWorld({id,previewWeek,selected,onSelect,reducedMotion}:{
         <cylinderGeometry args={[.88,.99,.14,36]}/>
         <meshStandardMaterial color={world.accent} roughness={.9} emissive={world.glow} emissiveIntensity={.07+pct*.13}/>
       </mesh>
-      {id==="space"&&<>
-        <group position={[0,top+.12,0]}>
-          <mesh position={[0,.25,0]}><cylinderGeometry args={[.32,.38,.52,16]}/><meshStandardMaterial color="#ded5f9" metalness={.45} roughness={.28}/></mesh>
-          <mesh position={[0,.54,0]}><sphereGeometry args={[.31,20,16,0,Math.PI*2,0,Math.PI/2]}/><meshStandardMaterial color="#ab91ef" emissive="#9b71ff" emissiveIntensity={.25+pct*.8}/></mesh>
-          <mesh position={[-.56,.2,.13]} rotation={[0,0,.3]}><cylinderGeometry args={[.06,.13,.47,8]}/><meshStandardMaterial color="#e9e1ff"/></mesh>
-          {stage>=2&&<mesh position={[-.72,.45,.13]} rotation={[0,0,.3]}><boxGeometry args={[.38,.06,.25]}/><meshStandardMaterial color="#bcbcff" emissive="#9d96ff" emissiveIntensity={.5}/></mesh>}
-          {stage>=1&&<pointLight position={[0,.6,.1]} intensity={5+stage*2} distance={2} color="#c7a4ff"/>}
-          {stage>=3&&<mesh position={[.63,.21,.38]}><boxGeometry args={[.44,.22,.35]}/><meshStandardMaterial color="#f2d8af" metalness={.3}/></mesh>}
-        </group>
-        <mesh rotation={[.6,.25,.1]}><torusGeometry args={[world.radius*1.4,.027,7,110]}/><meshBasicMaterial color="#cdb9ff" transparent opacity={.34+stage*.16}/></mesh>
-      </>}
       {id==="ocean"&&<>
         <group position={[0,top+.15,0]}>
           <mesh rotation={[Math.PI/2,0,0]}><torusGeometry args={[.72,.08,9,50]}/><meshStandardMaterial color="#60d7d6" emissive="#2a9ca7" emissiveIntensity={.18+stage*.23}/></mesh>
