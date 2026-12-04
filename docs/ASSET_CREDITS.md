@@ -47,3 +47,19 @@ The three maps are bundled at 1K to avoid a runtime request to an external asset
 - `src/components/ExpeditionScene.tsx`: cinematic camera navigation with constrained orbit, hotspots, actual 3D SpaceWorld assets, responsive render quality.
 - `src/components/SpaceExpedition.tsx`: three interactive starter missions (classification, gravity comparison and rover design). Completion is **in-session only**, with no account records, claims of scientific validation, or sensitive data collection.
 - All code for the new route is independently written and **does not copy** GPL-3.0-licensed source code from `Holymaiden/fihaa.my.id`. Its idea of combining orbit view and close-up exploration influenced the design, not implementation.
+
+
+## Verdagris 3D Assets — Lunar Base Scene (complete environment)
+
+The dedicated `/space` route now prefers a complete **CC0-1.0** lunar research-base environment by **Theodore Egling**. This is a larger visual-quality improvement over the standalone Quaternius props:
+
+- Asset: https://3d.verdagris.com/assets/lunar-base-scene
+- License on the asset page: CC0 1.0 Universal
+- Source published as a self-contained meshopt/WebP GLB (~2.37 MB, 133.4k triangles, 75 meshes, 41 textures).
+- Source model endpoint: `https://3d.verdagris.com/assets/lunar-base-scene/model.glb`
+- Used in `src/components/worlds/LunarBaseWorld.tsx` with Drei `useGLTF`.
+- This remote endpoint is an **external runtime dependency** because the 2.37 MB GLB is not yet vendored into the GitHub repository. When it fails to load, the existing locally hosted Quaternius Space scene is used instead.
+- The separate rock substrate uses locally bundled Poly Haven PBR maps.
+- The old root-level 4-world scene still includes placeholder worlds. `/space` is the richer, fully navigable playable experience.
+
+License and file dimensions checked against the original asset listing on 2026-12-03.
