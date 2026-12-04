@@ -63,3 +63,16 @@ The dedicated `/space` route now prefers a complete **CC0-1.0** lunar research-b
 - The old root-level 4-world scene still includes placeholder worlds. `/space` is the richer, fully navigable playable experience.
 
 License and file dimensions checked against the original asset listing on 2026-12-03.
+
+
+## Additional Quaternius CC0 GLB assets — three non-Space worlds
+
+To replace the original Ocean, Future City and Young Innovators spherical placeholder renderers, the project now vendors **ten additional CC0 GLB models** in `public/models/other-worlds`:
+
+- Quaternius **Animated Fish Pack**: `Fish1`, `Dolphin`, `Manta_ray`. Upstream: `trebeljahr/quaternius-showcase/public/glb/fish_pack`. Attribution source: https://quaternius.com/
+- Quaternius **Ultimate Modular Sci-Fi Pack**: `Props_Pod`, `Props_Shelf`, `Props_Capsule`, `Props_Vessel`. Upstream: `public/glb/modular_sci_fi`.
+- Quaternius **Cyberpunk Game Kit**: `Platform_4x4`, `Computer`, `Light_Square`. Upstream: `public/glb/cyberpunk_pack`.
+- Licensing corroboration: https://github.com/trebeljahr/quaternius-showcase/blob/main/LICENSES.md (all three packs CC0-1.0).
+- Assembly: `src/components/worlds/OtherWorlds.tsx`, with existing Space GLBs and Poly Haven PBR terrain maps for cross-world material cohesion.
+
+These are medium-detail, consistent, lightweight models, **not a claim to match cinematic photographic concept art**. The desired end-state still requires curated scene composition, consistent authored assets, and device-verified visual quality. World design avoids empty colored spheres and supports modest ambient life even before official class-level progression.
