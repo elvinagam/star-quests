@@ -27,3 +27,23 @@ The source models are vendored so runtime rendering does not depend on a third-p
 3. Reasonable draw calls and GPU memory after optimization.
 4. Scale and orientation consistent across models; real use requires a visual QA pass.
 5. Avoid forcing cartoonish low-poly assets into a realism target. Build a coherent, not patchwork, environment.
+
+
+## Poly Haven — Rock Ground 02
+
+The files `public/textures/rock_ground_02_{diff,nor_gl,rough}_1k.jpg` are CC0 PBR material maps from **Rock Ground 02**, created by Rob Tuytel and hosted by Poly Haven.
+
+- Original asset: https://polyhaven.com/a/rock_ground_02
+- Poly Haven CC0: https://polyhaven.com/license
+- Redistributable mirror used for obtaining individual 1K JPG files: https://github.com/zuujis-cc0/polyhaven-textures-ground-and-terrain-4
+- Maps: diffuse, OpenGL tangent-space normal, roughness.
+- Usage: `FloatingBedrock` in `src/components/worlds/SpaceWorld.tsx`.
+
+The three maps are bundled at 1K to avoid a runtime request to an external asset host. `useTexture` applies proper color-space handling to diffuse and repeats the maps over the terrain.
+
+## Expedition feature — 2026-12-03
+
+- `/space`: separate full-screen **Space Explorers** route, built on the existing React Three Fiber stack.
+- `src/components/ExpeditionScene.tsx`: cinematic camera navigation with constrained orbit, hotspots, actual 3D SpaceWorld assets, responsive render quality.
+- `src/components/SpaceExpedition.tsx`: three interactive starter missions (classification, gravity comparison and rover design). Completion is **in-session only**, with no account records, claims of scientific validation, or sensitive data collection.
+- All code for the new route is independently written and **does not copy** GPL-3.0-licensed source code from `Holymaiden/fihaa.my.id`. Its idea of combining orbit view and close-up exploration influenced the design, not implementation.
