@@ -24,11 +24,16 @@ The first 3 months are about **exploring interests**, not sorting students into 
 - [Pathways and progression](03-pathways-and-progress.md)
 - [3D UX and implementation specification](04-3d-ux-spec.md)
 - [Passion discovery and next chapters](05-learner-discovery.md)
+- [Experience review, narrative UX audit, and open quality gates](06-experience-review-and-iteration.md)
 - Quest specifications: [Space](quests/space-explorers.md) · [Ocean](quests/ocean-explorers.md) · [Future City](quests/future-city.md) · [Young Innovators](quests/young-innovators.md)
 
-## Scope
+## Current implementation status (2026-12-03)
 
-These are **design documents**, not a claim that features have been implemented. The current app is an exploratory Three.js introduction. Progress, assessments and bridges are specified here before implementation.
+- The root universe includes a **six-shot, optional cinematic prologue**, English/Azerbaijani dialogue and a branching narrative handoff.
+- `/space` is a playable Space Explorers vertical slice with orbit camera, three stations, observation practice, gravity comparison, rover design and an in-session reflection journal.
+- Space uses a real CC0 lunar-base scene where available, with local CC0 Quaternius fallback and Poly Haven terrain materials. Asset details are documented in `../docs/ASSET_CREDITS.md`.
+- The in-session journal does **not** represent mentor-confirmed curriculum completion. Official pathway progression and class achievements remain future product work.
+- Ocean, Future City and Young Innovators still need equivalent environment and activity quality. See the [UX review](06-experience-review-and-iteration.md) for known gaps.
 
 ## Definition of a real quest
 
