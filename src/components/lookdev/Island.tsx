@@ -128,16 +128,16 @@ export function SkyPath() {
   const { art, motion, reducedMotion } = ctx;
   const geo = useMemo(() => rockGeometry(3), []);
   const curve = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(3.3, -0.35, 0.6), new THREE.Vector3(5.6, -0.05, -0.6),
-    new THREE.Vector3(8.2, 0.35, -2.6), new THREE.Vector3(10.6, 0.8, -5.4),
-    new THREE.Vector3(12.6, 1.2, -8.8),
+    new THREE.Vector3(2.7, -0.35, -2.1), new THREE.Vector3(5.0, -0.05, -4.3),
+    new THREE.Vector3(8.0, 0.5, -7.0), new THREE.Vector3(11.4, 1.1, -10.0),
+    new THREE.Vector3(14.4, 1.8, -12.6),
   ]), []);
   const N = 11;
   const stones = useMemo(() => Array.from({ length: N }, (_, i) => {
     const t = (i + 0.5) / N;
     const p = curve.getPoint(t);
     return {
-      line: p, size: 0.42 - t * 0.17,
+      line: p, size: 0.3 - t * 0.12,
       loose: new THREE.Vector3(p.x + Math.sin(i * 7.1) * 0.6, p.y - 1.4 - Math.cos(i * 3.3) * 0.7, p.z + Math.cos(i * 5.3) * 0.6),
       spin: new THREE.Euler(Math.sin(i) * 0.9, i, Math.cos(i * 2) * 0.8),
     };
@@ -158,8 +158,8 @@ export function SkyPath() {
       g.position.set(tmp.x, tmp.y + bob, tmp.z);
       g.rotation.set(s.spin.x * (1 - local), s.spin.y + (reducedMotion ? 0 : t * 0.05 * (1 - local)), s.spin.z * (1 - local));
       const m = mats[i] as THREE.MeshStandardMaterial;
-      m.emissiveIntensity = local * (art.toon ? 0.35 : 0.6);
-      glowMats[i].opacity = local * (0.55 + 0.25 * Math.sin(t * 2 + i));
+      m.emissiveIntensity = local * (art.toon ? 0.18 : 0.3);
+      glowMats[i].opacity = local * (0.32 + 0.14 * Math.sin(t * 2 + i));
     });
   });
   return <group>

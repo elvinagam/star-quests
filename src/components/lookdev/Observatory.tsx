@@ -18,7 +18,7 @@ export function Observatory() {
   const m = useMemo(() => ({
     wall: surface(ctx, art.building.wall, { rough: 0.8 }),
     trim: surface(ctx, art.building.trim, { rough: 0.6 }),
-    dome: surface(ctx, art.building.dome, { metal: art.toon ? 0 : 0.55, rough: art.toon ? 1 : 0.32 }),
+    dome: surface(ctx, art.building.dome, { metal: art.toon ? 0 : 0.3, rough: art.toon ? 1 : 0.5 }),
     metal: surface(ctx, art.building.metal, { metal: 0.7, rough: 0.35 }),
     dark: surface(ctx, "#1a1d2b", { rough: 0.6 }),
     window: new THREE.MeshStandardMaterial({ color: "#20232f", emissive: art.building.window, emissiveIntensity: 0 }),
