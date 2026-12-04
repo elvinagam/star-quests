@@ -91,3 +91,44 @@
 .entry-quest-link{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding:17px 19px;background:#e4dbc8;color:#162437;border-radius:5px;font-size:13px;font-weight:800;line-height:1.5}
 .entry-quest-link:hover{background:#fff0d1}
 @media(max-width:650px){.map-enter-space{font-size:11px;margin:16px auto -120px;padding:11px 15px}}
+
+/* =============================
+   UNIVERSE BUILDERS / FILM INTRO
+   Canonical six-beat story, not an onboarding splash screen.
+   ============================= */
+.cinema{position:fixed;inset:0;z-index:20;isolation:isolate;overflow:hidden;color:#f6f4f1;font-family:'DM Sans',sans-serif;pointer-events:none}
+.cinema:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02060fe8 0%,#020710a8 37%,transparent 85%),linear-gradient(0deg,#02050cf7 0%,transparent 37%,transparent 65%,#02060add 100%);pointer-events:none}
+.cinema:after{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.cinema-letterbox-top,.cinema-letterbox-bottom{position:absolute;left:0;right:0;z-index:2;background:#02040a}
+.cinema-letterbox-top{top:0;height:clamp(8px,3.6vh,40px)}.cinema-letterbox-bottom{bottom:0;height:clamp(8px,3.6vh,40px)}
+.cinema-controls{position:absolute;z-index:4;pointer-events:auto;top:clamp(24px,6vh,66px);left:clamp(20px,5vw,86px);right:clamp(20px,5vw,86px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cinema-studio{font:700 11px 'Outfit',sans-serif;letter-spacing:.3em;color:#ede8df}.cinema-studio span{opacity:.4;padding:0 8px}
+.cinema-control-actions{display:flex;align-items:center;gap:10px}.cinema-control-actions button{border:1px solid #ffffff3a;color:#e6ecf1;border-radius:3px;background:#070c159a;display:flex;gap:9px;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;font-size:11px;font-weight:600;letter-spacing:.06em;backdrop-filter:blur(14px);transition:border-color .25s,background .25s}
+.cinema-control-actions button:hover{border-color:#f9e6c4;background:#152233}
+.cinema-text-rail{position:absolute;z-index:3;left:clamp(23px,8vw,125px);bottom:clamp(140px,21vh,235px);max-width:min(700px,77vw);pointer-events:auto;animation:cinema-arrive .9s cubic-bezier(.23,.7,.2,1) both}
+@keyframes cinema-arrive{from{opacity:0;transform:translate3d(0,16px,0);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.cinema-eyebrow{font-size:10px;letter-spacing:.32em;color:#d8b994;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:11px;margin:0 0 16px}
+.cinema-spark{font-size:17px}
+.cinema-text-rail h1{font:500 clamp(43px,6.3vw,91px)/1.06 'Outfit',sans-serif;letter-spacing:-.052em;margin:0;max-width:790px;text-wrap:balance;color:#f4f3f0;text-shadow:0 9px 30px #0008}
+.cinema-subtitle{font:400 clamp(15px,1.25vw,19px)/1.82 'DM Sans',sans-serif;color:#c5d2dd;max-width:550px;margin:23px 0 0;text-wrap:pretty;text-shadow:0 5px 12px #000}
+.cinema-robo{display:inline-flex;align-items:center;gap:8px;margin-bottom:15px;font:800 10px 'Outfit',sans-serif;letter-spacing:.22em;color:#b8e7f2}
+.cinema-robo-eye{display:grid;place-items:center;border:1px solid #7ccfe3;border-radius:8px;width:28px;height:28px;font-size:17px;box-shadow:0 0 25px #2ba0bb55}
+.cinema-robo-status{font:600 9px 'DM Sans',sans-serif;color:#9ac9d5;letter-spacing:.1em;margin-left:6px}
+.cinema-decision{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
+.cinema-begin{background:#e6d3b8;color:#152634;border:1px solid #f6e2c5;padding:15px 22px;border-radius:3px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:15px;letter-spacing:.025em;box-shadow:0 15px 44px #0007}
+.cinema-begin:hover{background:#fff1db;transform:translateY(-2px)}
+.cinema-secondary{border:1px solid #c8d0d16e;background:#0b1b27b8;color:#e9edf0;display:flex;align-items:center;gap:8px;font-size:12px;padding:14px 18px;border-radius:3px}
+.cinema-secondary:hover{border-color:#f2e8d1}
+.cinema-bottom-ui{position:absolute;z-index:4;bottom:clamp(36px,7.4vh,85px);left:clamp(23px,8vw,125px);right:clamp(23px,8vw,125px);display:flex;flex-direction:column;max-width:425px;gap:15px;pointer-events:auto}
+.cinema-progress{display:flex;align-items:center;gap:8px}.cinema-progress button{border:0;background:transparent;flex:1;padding:8px 0;min-width:20px}
+.cinema-progress button span{display:block;height:2px;width:100%;background:#73828c66;transition:background .3s,transform .3s}
+.cinema-progress button.seen span{background:#b9c6ce}.cinema-progress button.active span{background:#e8c89b;box-shadow:0 0 12px #d6aa6b7a;transform:scaleY(1.7)}
+.cinema-progress button:focus-visible{outline:2px solid #ffe4b6}
+.cinema-progress-label{display:flex;justify-content:space-between;align-items:center;color:#b3c4d2;font-size:11px;letter-spacing:.12em}
+.cinema-progress-label span{font:600 12px 'Outfit',sans-serif}.cinema-progress-label em{color:#647d91;margin:0 7px}
+.cinema-progress-label button{border:0;background:none;color:#d9e4e8;font-size:11px;padding:7px 0;text-decoration:underline;text-underline-offset:5px}
+.cinema-progress-label button:disabled{opacity:.32;cursor:default}
+.cinema-subtitles-note{position:absolute;z-index:4;right:clamp(23px,5vw,86px);bottom:clamp(37px,7.5vh,85px);font-size:10px;letter-spacing:.07em;color:#b2bfc8}
+@media(max-width:760px){.cinema-studio{font-size:9px;letter-spacing:.17em}.cinema-controls{top:23px;left:20px;right:20px}.cinema-control-actions{gap:4px}.cinema-control-actions button{font-size:10px;padding:7px 10px}.cinema-text-rail{left:25px;right:25px;max-width:calc(100% - 50px);bottom:21vh}.cinema-text-rail h1{font-size:clamp(40px,9.7vw,66px)}.cinema-subtitle{font-size:14px;line-height:1.65;max-width:480px}.cinema-bottom-ui{bottom:5.4vh;left:25px;right:25px;max-width:calc(100% - 50px)}.cinema-subtitles-note{display:none}.cinema-decision{gap:9px}.cinema-begin,.cinema-secondary{font-size:11px;padding:12px 13px}}
+@media(max-height:650px){.cinema-text-rail{bottom:22vh}.cinema-text-rail h1{font-size:clamp(30px,5.7vw,65px)}.cinema-subtitle{margin-top:12px;font-size:13px;line-height:1.5}.cinema-bottom-ui{bottom:6vh;gap:6px}.cinema-decision{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){.cinema-text-rail{animation:none}.cinema-progress button span{transition:none}.cinema-begin:hover{transform:none}}
