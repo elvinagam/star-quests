@@ -62,7 +62,7 @@ export default function StarQuests(){
   return <main className="app">
     <div className="scene" aria-hidden="true">
       {hasWebGL?<CanvasErrorBoundary fallback={<div className="scene-fallback"/>}>
-        <Canvas camera={{position:[0,0,24],fov:52,near:.1,far:150}} dpr={[1,1.65]} gl={{antialias:true,powerPreference:"high-performance"}} fallback={<div className="scene-fallback"/>}>
+        <Canvas shadows camera={{position:[0,0,24],fov:52,near:.1,far:150}} dpr={[1,1.65]} gl={{antialias:true,powerPreference:"high-performance"}} fallback={<div className="scene-fallback"/>}>
           <Suspense fallback={null}><UniverseNetwork selected={selected} intro={intro} previewWeek={previewWeek} reducedMotion={reducedMotion} onSelect={id=>{setIntro(false);setSelected(id)}}/></Suspense>
         </Canvas>
       </CanvasErrorBoundary>:<div className="scene-fallback"/>}
