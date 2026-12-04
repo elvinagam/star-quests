@@ -33,7 +33,7 @@ The first 3 months are about **exploring interests**, not sorting students into 
 - `/space` is a playable Space Explorers vertical slice with orbit camera, three stations, observation practice, gravity comparison, rover design and an in-session reflection journal.
 - Space uses a real CC0 lunar-base scene where available, with local CC0 Quaternius fallback and Poly Haven terrain materials. Asset details are documented in `../docs/ASSET_CREDITS.md`.
 - The in-session journal does **not** represent mentor-confirmed curriculum completion. Official pathway progression and class achievements remain future product work.
-- Ocean, Future City and Young Innovators still need equivalent environment and activity quality. See the [UX review](06-experience-review-and-iteration.md) for known gaps.
+- Ocean, Future City and Young Innovators now use CC0 GLB-backed island environments rather than toy spheres, but still need much richer production-quality art, interactions and activities. See the [UX review](06-experience-review-and-iteration.md) for known gaps.
 
 ## Definition of a real quest
 
