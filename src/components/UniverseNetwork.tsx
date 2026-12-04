@@ -4,6 +4,7 @@ import { Float, Sparkles, Stars } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import SpaceWorld from "./worlds/SpaceWorld";
 
 export type WorldId = "space" | "ocean" | "city" | "invent";
 
@@ -90,6 +91,14 @@ function GrowthWorld({id,previewWeek,selected,onSelect,reducedMotion}:{
   });
   const pct=stage/3;
   const top=world.radius*.83;
+  if(id==="space") return <group ref={group} position={world.center}>
+    <group onClick={e=>{e.stopPropagation();onSelect(id)}}
+      onPointerOver={e=>{e.stopPropagation();setHover(true);document.body.style.cursor="pointer"}}
+      onPointerOut={()=>{setHover(false);document.body.style.cursor="auto"}}>
+      <SpaceWorld stage={stage} reducedMotion={reducedMotion}/>
+      <mesh visible={false}><sphereGeometry args={[1.9,12,12]}/><meshBasicMaterial transparent opacity={0}/></mesh>
+    </group>
+  </group>;
   return <group ref={group} position={world.center}>
     <Float speed={reducedMotion?0:.9} rotationIntensity={reducedMotion?0:.03} floatIntensity={0}>
       <mesh ref={orb} onClick={e=>{e.stopPropagation();onSelect(id)}}
@@ -181,20 +190,20 @@ export default function UniverseNetwork({selected,onSelect,intro,previewWeek,red
   useFrame((state,delta)=>{
     const chosen=worlds.find(w=>w.id===selected);
     const t=state.clock.elapsedTime;
-    const x=chosen?chosen.center[0]*.27:reducedMotion?0:Math.sin(t*.17)*.22;
-    const y=chosen?chosen.center[1]*.2:0;
-    position.set(x,y,intro?23:selected?14.2:16.7);
+    const x=chosen?chosen.center[0]*.38:reducedMotion?0:Math.sin(t*.17)*.22;
+    const y=chosen?chosen.center[1]*.3:0;
+    position.set(x,y,intro?23:selected?11.8:16.7);
     camera.position.lerp(position,Math.min(1,delta*(reducedMotion?7:intro?.6:1.3)));
-    const focus=chosen?new THREE.Vector3(chosen.center[0]*.12,chosen.center[1]*.1,-2):new THREE.Vector3(0,0,-2);
+    const focus=chosen?new THREE.Vector3(chosen.center[0]*.3,chosen.center[1]*.23,-2):new THREE.Vector3(0,0,-2);
     lookAt.current.lerp(focus,Math.min(1,delta*2));
     camera.lookAt(lookAt.current);
   });
   return <>
     <color attach="background" args={["#06071a"]}/>
     <fog attach="fog" args={["#06071a",20,46]}/>
-    <ambientLight intensity={1.2}/>
-    <directionalLight position={[-4,8,6]} intensity={2.7} color="#e3d3ff"/>
-    <pointLight position={[0,0,3]} intensity={23} distance={23} color="#b9b0ff"/>
+    <ambientLight intensity={.68}/>
+    <directionalLight position={[-4,8,7]} intensity={3.4} color="#d8e6ff"/>
+    <pointLight position={[0,0,3]} intensity={12} distance={23} color="#98b5e9"/>
     <Stars radius={70} depth={80} count={4800} factor={4} saturation={.35} fade speed={reducedMotion?0:.28}/>
     <Sparkles count={95} scale={[19,13,9]} size={1.8} speed={reducedMotion?0:.2} color="#cbc4ff" opacity={.55}/>
     {routes.map(r=><Connection key={r.from} {...r} previewWeek={previewWeek} reducedMotion={reducedMotion}/>)}
