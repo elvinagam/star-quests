@@ -166,3 +166,11 @@
 .quest-panel{background:linear-gradient(155deg,#162938f5,#0b1b2afa 72%);border-left-color:#b9ccd850}
 .quest-kicker{color:#e0c49d}
 @media(max-width:730px){.world-card{min-height:88px}.world-symbol{font-size:30px;width:32px}.world-copy strong{font-size:15px}}
+
+.cinema-star-chart{display:flex;align-items:center;gap:17px;text-align:left;margin-top:28px;padding:11px 17px 11px 11px;max-width:385px;background:#0a2230d9;color:#d7eaf0;border:1px solid #9dd9e3a8;border-radius:4px;box-shadow:0 14px 34px #0009;backdrop-filter:blur(10px)}
+.cinema-star-chart-orbit{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:50%;border:1px solid #a7dded99;box-shadow:inset 0 0 20px #6bcce447,0 0 24px #4dc9e01f;font-size:31px;color:#e7d8b6;animation:signal-breathe 3.5s ease-in-out infinite}
+.cinema-star-chart>span:nth-child(2){display:flex;flex-direction:column;gap:5px;flex:1}
+.cinema-star-chart strong{font-size:12px;letter-spacing:.02em}.cinema-star-chart small{color:#a3bdc7;font-size:10px}
+.cinema-star-chart:hover{border-color:#f7e5c6;background:#163448}
+@keyframes signal-breathe{50%{transform:scale(1.08);box-shadow:inset 0 0 22px #6bcce48a,0 0 30px #4dc9e07d}}
+@media(prefers-reduced-motion:reduce){.cinema-star-chart-orbit{animation:none}}
