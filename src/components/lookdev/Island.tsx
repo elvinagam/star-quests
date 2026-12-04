@@ -184,9 +184,9 @@ export function Debris() {
   const ref = useRef<THREE.InstancedMesh>(null);
   const seeds = useMemo(() => Array.from({ length: count }, (_, i) => ({
     a: (i / count) * Math.PI * 2 + Math.sin(i * 12.9) * 0.3,
-    r: 4.3 + Math.sin(i * 4.1) * 1.4,
-    y: -1.2 + Math.cos(i * 2.7) * 1.3,
-    s: 0.05 + Math.abs(Math.sin(i * 9.7)) * 0.16,
+    r: 5.2 + Math.sin(i * 4.1) * 1.6,
+    y: -1.6 + Math.cos(i * 2.7) * 1.4,
+    s: 0.04 + Math.abs(Math.sin(i * 9.7)) * 0.1,
   })), [count]);
   const dummy = useMemo(() => new THREE.Object3D(), []);
   useLayoutEffect(() => { if (ref.current) ref.current.count = count; }, [count]);

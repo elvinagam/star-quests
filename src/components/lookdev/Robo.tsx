@@ -11,7 +11,8 @@ import { onTop } from "./Island";
  * Personality comes from motion, not polygons: hover bob, follow-your-cursor gaze, blinks,
  * a curious head tilt, and a wave. Speech is captioned (no audio required).
  */
-export const ROBO_POS = onTop(0.9, 0.9, 0.82);
+export const ROBO_POS = onTop(1.35, 1.45, 0.95);
+const ROBO_SCALE = 1.45;
 
 export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void }) {
   const ctx = useScene();
@@ -61,7 +62,7 @@ export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void
     if (jet.current) jet.current.scale.y = 0.85 + Math.sin(t * 24) * 0.12 * still;
   });
 
-  return <group ref={root} position={ROBO_POS} rotation={[0, 0.55, 0]}
+  return <group ref={root} position={ROBO_POS} rotation={[0, 0.55, 0]} scale={ROBO_SCALE}
     onClick={e => { e.stopPropagation(); onPoke(); }}
     onPointerOver={() => { document.body.style.cursor = "pointer"; }}
     onPointerOut={() => { document.body.style.cursor = ""; }}>

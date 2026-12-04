@@ -1,7 +1,7 @@
 "use client";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Bloom, DepthOfField, EffectComposer, Noise, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { BlendFunction, ToneMappingMode } from "postprocessing";
 import gsap from "gsap";
 import { Suspense, useEffect, useMemo, useRef } from "react";
@@ -108,7 +108,6 @@ function Post({ art, high }: { art: ArtDirection; high: boolean }) {
   const fx: ReactElement[] = [
     <Bloom key="bloom" mipmapBlur intensity={art.bloom.intensity} luminanceThreshold={art.bloom.threshold} luminanceSmoothing={0.2} />,
   ];
-  if (high && !art.toon) fx.push(<DepthOfField key="dof" focusDistance={0.012} focalLength={0.06} bokehScale={3.2} />);
   fx.push(<ToneMapping key="tm" mode={ToneMappingMode.ACES_FILMIC} />);
   if (art.grain > 0) fx.push(<Noise key="grain" premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={art.grain} />);
   fx.push(<Vignette key="vig" eskil={false} offset={0.28} darkness={art.vignette} />);
