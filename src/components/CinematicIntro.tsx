@@ -19,10 +19,10 @@ export const cinematicBeats:Beat[]=[
  {eyebrow:{en:"YOUR JOURNEY BEGINS",az:"SƏNİN MACƏRAN BAŞLAYIR"},title:{en:"What do you see first?",az:"Sən ilk nəyi görürsən?"},description:{en:"The first signal is coming from the Space Observatory. Your curiosity might be exactly what these worlds need.",az:"İlk siqnal Kosmos Rəsədxanasından gəlir. Bəlkə bu dünyaların məhz sənin marağına ehtiyacı var."},speaker:"robo"}
 ];
 export default function CinematicIntro({
- language,step,setStep,onFinish,onEnterSpace,reducedMotion,sound,onToggleSound
+ language,step,setStep,onFinish,onEnterSpace,reducedMotion,sound,onToggleSound,onToggleLanguage
 }:{
  language:Language;step:number;setStep:(s:number)=>void;onFinish:()=>void;onEnterSpace:()=>void;
- reducedMotion:boolean;sound:boolean;onToggleSound:()=>void
+ reducedMotion:boolean;sound:boolean;onToggleSound:()=>void;onToggleLanguage:()=>void
 }){
  const [playing,setPlaying]=useState(!reducedMotion);
  const last=step===cinematicBeats.length-1;
@@ -49,6 +49,7 @@ export default function CinematicIntro({
   <div className="cinema-controls">
    <span className="cinema-studio">✦ ULDUZ <span> / </span> DISCOVERY LAB</span>
    <div className="cinema-control-actions">
+    <button type="button" onClick={onToggleLanguage} aria-label={t("Change language","Dili dəyiş")}>{language.toUpperCase()}</button>
     <button type="button" onClick={onToggleSound} aria-label={sound?t("Mute atmosphere","Səsi bağla"):t("Enable atmosphere","Səsi aç")} title={t("Optional original atmospheric sound","Könüllü atmosfer səsi")}>{sound?<Volume2 size={17}/>:<VolumeX size={17}/>}</button>
     <button type="button" onClick={onFinish}>{t("Skip story","Hekayəni keç")} <FastForward size={14}/></button>
    </div>
