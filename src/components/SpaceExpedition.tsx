@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Compass, Crosshair, Eye, Globe2, RotateCcw, Sparkles, X } from "lucide-react";
 import { ExpeditionScene, SceneBoundary, type StationId } from "./ExpeditionScene";
 
