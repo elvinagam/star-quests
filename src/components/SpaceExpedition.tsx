@@ -46,11 +46,11 @@ function GravityMission({language,onComplete}:{language:Language;onComplete:()=>
   <p className="mission-question">{language==="en"?"Where would the same ball reach the ground first?":"Eyni top hansı dünyada yerə daha tez düşər?"}</p>
   <div className="answer-grid">{planets.map(p=><button key={p.id} className={prediction===p.id?"selected":""} onClick={()=>{setPrediction(p.id);setTested(false)}}>{language==="en"?p.id:p.az}</button>)}</div>
   <div className="height-control"><label htmlFor="drop-height">{language==="en"?"Drop height":"Düşmə hündürlüyü"}: <strong>{height} m</strong></label><input id="drop-height" type="range" min="3" max="15" value={height} onChange={e=>{setHeight(Number(e.target.value));setTested(false)}}/></div>
-  <button disabled={!prediction} className="primary-quest" onClick={()=>{setTested(true);onComplete()}}>{language==="en"?"Run the experiment":"Təcrübəni başlat"} <ArrowRight size={16}/></button>
+  <button disabled={!prediction} className="primary-quest" onClick={()=>setTested(true)}>{language==="en"?"Run the experiment":"Təcrübəni başlat"} <ArrowRight size={16}/></button>
   {tested&&<div className="gravity-result">
    <p>{language==="en"?"Approximate fall time without air resistance:":"Hava müqaviməti olmadan təxmini düşmə müddəti:"}</p>
    {times.map(p=><div className="gravity-line" key={p.id}><span>{language==="en"?p.id:p.az}</span><div><i style={{width:`${(p.time/Math.max(...times.map(x=>x.time)))*100}%`}}/></div><strong>{p.time.toFixed(2)} s</strong></div>)}
-   <p className="science-note">{language==="en"?"Earth wins because its gravitational acceleration is greatest. This simplified experiment ignores air resistance.":"Yer kürəsində cazibə təcili daha böyük olduğundan top daha tez düşür. Bu sadələşdirilmiş model hava müqavimətini nəzərə almır."}</p>
+   <p className="science-note">{language==="en"?"Earth wins because its gravitational acceleration is greatest. This simplified experiment ignores air resistance.":"Yer kürəsində cazibə təcili daha böyük olduğundan top daha tez düşür. Bu sadələşdirilmiş model hava müqavimətini nəzərə almır."}</p><button className="journal-next" onClick={onComplete}>{language==="en"?"Record your discovery":"Kəşfi gündəliyə yaz"} <ArrowRight size={16}/></button>
   </div>}
  </>;
 }
@@ -66,10 +66,11 @@ function RoverMission({language,onComplete}:{language:Language;onComplete:()=>vo
   <div className="design-options"><button className={wheels==="smooth"?"selected":""} onClick={()=>{setWheels("smooth");setTested(false)}}>{language==="en"?"Smooth wheels":"Hamar təkərlər"}</button><button className={wheels==="rugged"?"selected":""} onClick={()=>{setWheels("rugged");setTested(false)}}>{language==="en"?"Rugged tires":"Qabarıq təkərlər"}</button></div>
   <label className="design-label">{language==="en"?"Ground clearance":"Yerdən hündürlük"}</label>
   <div className="design-options"><button className={clearance==="low"?"selected":""} onClick={()=>{setClearance("low");setTested(false)}}>{language==="en"?"Low profile":"Alçaq"}</button><button className={clearance==="high"?"selected":""} onClick={()=>{setClearance("high");setTested(false)}}>{language==="en"?"High clearance":"Yüksək"}</button></div>
-  <button className="primary-quest" onClick={()=>{setTested(true);if(success)onComplete()}}>{language==="en"?"Test the rover":"Roveri sına"} <ArrowRight size={16}/></button>
+  <button className="primary-quest" onClick={()=>setTested(true)}>{language==="en"?"Test the rover":"Roveri sına"} <ArrowRight size={16}/></button>
   {tested&&<div className={"answer-feedback "+(success?"right":"wrong")}>
     <strong>{success?(language==="en"?"The rover crossed successfully!":"Rover yolu uğurla keçdi!"):(language==="en"?"Not quite. Improve your design.":"Hələ alınmadı. Dizaynı təkmilləşdir.")}</strong>
     <p>{success?(language==="en"?"Rugged tires offer better grip, and high clearance helps over rocks. In a real test we'd also examine stability, traction and energy use.":"Qabarıq təkərlər daha yaxşı tutuş, yüksək gövdə isə qayaların üzərindən keçməyə imkan verir."):(language==="en"?"This rocky route needs better tire traction and enough clearance to pass over obstacles. Try a revision.":"Qayalıq yolda güclü tutuş və maneələri aşmaq üçün hündür gövdə lazımdır. Yenidən sına.")}</p>
+    {success&&<button className="journal-next" onClick={onComplete}>{language==="en"?"Record your discovery":"Kəşfi gündəliyə yaz"} <ArrowRight size={16}/></button>}
   </div>}
  </>;
 }
