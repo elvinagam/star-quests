@@ -57,8 +57,8 @@ The dedicated `/space` route now prefers a complete **CC0-1.0** lunar research-b
 - License on the asset page: CC0 1.0 Universal
 - Source published as a self-contained meshopt/WebP GLB (~2.37 MB, 133.4k triangles, 75 meshes, 41 textures).
 - Source model endpoint: `https://3d.verdagris.com/assets/lunar-base-scene/model.glb`
-- Used in `src/components/worlds/LunarBaseWorld.tsx` with Drei `useGLTF`.
-- This remote endpoint is an **external runtime dependency** because the 2.37 MB GLB is not yet vendored into the GitHub repository. When it fails to load, the existing locally hosted Quaternius Space scene is used instead.
+- Used in `src/components/worlds/LunarBaseWorld.tsx` with Drei `useGLTF`, accessed via a fixed first-party streaming proxy at `/api/assets/lunar-base` (`src/app/api/assets/lunar-base/route.ts`).
+- This remote endpoint is an **external runtime dependency** because the 2.37 MB GLB is not yet vendored into the GitHub repository. The proxy serves the CC0 GLB through the app’s origin with CDN caching. When the upstream cannot be fetched, the existing locally hosted Quaternius Space scene is used instead.
 - The separate rock substrate uses locally bundled Poly Haven PBR maps.
 - The old root-level 4-world scene still includes placeholder worlds. `/space` is the richer, fully navigable playable experience.
 
