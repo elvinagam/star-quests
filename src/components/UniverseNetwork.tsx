@@ -170,21 +170,35 @@ function BuilderHub({enabled,reducedMotion}:{enabled:boolean;reducedMotion:boole
   </group>;
 }
 
-export default function UniverseNetwork({selected,onSelect,intro,previewWeek,reducedMotion}:{
-  selected:WorldId|null;onSelect:(id:WorldId)=>void;intro:boolean;previewWeek:number;reducedMotion:boolean;
+export default function UniverseNetwork({selected,onSelect,intro,previewWeek,reducedMotion,exploreView,station}:{
+  selected:WorldId|null;onSelect:(id:WorldId)=>void;intro:boolean;previewWeek:number;reducedMotion:boolean;exploreView:boolean;station:"observatory"|"landing"|"rover";
 }){
   const {camera}=useThree();
   const position=useMemo(()=>new THREE.Vector3(),[]);
   const lookAt=useRef(new THREE.Vector3(0,0,-2));
   useFrame((state,delta)=>{
-    const chosen=worlds.find(w=>w.id===selected);
     const t=state.clock.elapsedTime;
-    const x=chosen?chosen.center[0]*.38:reducedMotion?0:Math.sin(t*.17)*.22;
-    const y=chosen?chosen.center[1]*.3:0;
-    position.set(x,y,intro?23:selected?11.8:16.7);
-    camera.position.lerp(position,Math.min(1,delta*(reducedMotion?7:intro?.6:1.3)));
-    const focus=chosen?new THREE.Vector3(chosen.center[0]*.3,chosen.center[1]*.23,-2):new THREE.Vector3(0,0,-2);
-    lookAt.current.lerp(focus,Math.min(1,delta*2));
+    const chosen=worlds.find(w=>w.id===selected);
+    const space=worlds[0].center;
+    // Independently authored cinematic viewpoints: no GPL project code copied.
+    const shots={
+      observatory:{offset:[-.66,1.15,3.25],focus:[-.37,.27,0]},
+      landing:{offset:[2.35,.95,2.9],focus:[1.05,.17,.1]},
+      rover:{offset:[2.15,.6,2.05],focus:[1.1,.08,.55]}
+    } as const;
+    if(exploreView&&selected==="space"){
+      const shot=shots[station];
+      position.set(space[0]+shot.offset[0],space[1]+shot.offset[1],space[2]+shot.offset[2]);
+      const focus=new THREE.Vector3(space[0]+shot.focus[0],space[1]+shot.focus[1],space[2]+shot.focus[2]);
+      lookAt.current.lerp(focus,Math.min(1,delta*(reducedMotion?8:2.2)));
+    }else{
+      const x=chosen?chosen.center[0]*.38:reducedMotion?0:Math.sin(t*.17)*.22;
+      const y=chosen?chosen.center[1]*.3:0;
+      position.set(x,y,intro?23:selected?11.8:16.7);
+      const focus=chosen?new THREE.Vector3(chosen.center[0]*.3,chosen.center[1]*.23,-2):new THREE.Vector3(0,0,-2);
+      lookAt.current.lerp(focus,Math.min(1,delta*2));
+    }
+    camera.position.lerp(position,Math.min(1,delta*(reducedMotion?8:exploreView?1.65:intro?.6:1.3)));
     camera.lookAt(lookAt.current);
   });
   return <>
