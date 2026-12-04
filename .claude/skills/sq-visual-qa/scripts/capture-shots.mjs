@@ -5,6 +5,7 @@
  * Usage:
  *   node .claude/skills/sq-visual-qa/scripts/capture-shots.mjs [--base http://localhost:3000]
  *        [--out qa-shots] [--wait 20000] [--quality low|high] [--only robo,space] [--share <token>] [--headed]
+ *   On the cloud desktop prefer --headed (uses the real display; headless software GL is much slower).
  *
  * Needs `playwright` (devDependency) and a Chromium build (`npx playwright install chromium`).
  * Works without a GPU (SwiftShader); expect 1–2 fps there, so each shot waits --wait ms.
@@ -60,7 +61,8 @@ for (const s of SHOTS) {
   await page.waitForSelector("canvas", { timeout: 60000 });
   await page.waitForTimeout(wait);
   const file = join(out, `${s.name}.png`);
-  await page.screenshot({ path: file });
+  // Software GL can take tens of seconds per frame; give the capture room.
+  await page.screenshot({ path: file, timeout: 180000 });
   const caption = await page.locator(".pq-line").first().textContent({ timeout: 500 }).catch(() => null);
   report.shots.push({ name: s.name, t: s.t ?? null, file, caption, ms: Date.now() - t0 });
   console.log(`✓ ${s.name}${caption ? ` — "${caption.trim()}"` : ""}`);

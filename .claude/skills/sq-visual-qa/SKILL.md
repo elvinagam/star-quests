@@ -26,6 +26,7 @@ Software rendering runs at 1–2 fps: freeze frames instead of recording. The pr
 
 ```bash
 node .claude/skills/sq-visual-qa/scripts/capture-shots.mjs --base http://localhost:3000 --out qa-shots
+# on the cloud desktop add --headed (headless software rendering is far slower and can time out)
 # subset:  --only robo-wakes,space,menu      preview:  --base https://<deployment>.vercel.app --share <token>
 ```
 
