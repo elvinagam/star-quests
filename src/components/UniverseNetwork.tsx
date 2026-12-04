@@ -1,10 +1,11 @@
 "use client";
 
-import { Float, Sparkles, Stars } from "@react-three/drei";
+import { Sparkles, Stars } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import SpaceWorld from "./worlds/SpaceWorld";
+import OtherWorld, {type OtherWorldId} from "./worlds/OtherWorlds";
 
 export type WorldId = "space" | "ocean" | "city" | "invent";
 
@@ -78,78 +79,26 @@ function GrowthWorld({id,previewWeek,selected,onSelect,reducedMotion}:{
   const world=worlds.find(w=>w.id===id)!;
   const stage=stageOf(id,previewWeek);
   const group=useRef<THREE.Group>(null);
-  const orb=useRef<THREE.Mesh>(null);
   const [hover,setHover]=useState(false);
   useFrame(({clock},dt)=>{
     if(!group.current)return;
-    const time=clock.elapsedTime;
-    group.current.position.y=world.center[1]+(reducedMotion?0:Math.sin(time*.6+worlds.indexOf(world))*.095);
-    const scl=selected||hover?1.075:1;
-    const eased=THREE.MathUtils.damp(group.current.scale.x,scl,4.5,dt);
-    group.current.scale.setScalar(eased);
-    if(orb.current&&!reducedMotion)orb.current.rotation.y+=dt*.08;
+    const slowDrift=reducedMotion?0:Math.sin(clock.elapsedTime*.42+worlds.indexOf(world)*1.2)*.066;
+    group.current.position.y=world.center[1]+slowDrift;
+    const desired=selected||hover?1.06:1;
+    const scale=THREE.MathUtils.damp(group.current.scale.x,desired,3.5,dt);
+    group.current.scale.setScalar(scale);
   });
-  const pct=stage/3;
-  const top=world.radius*.83;
-  if(id==="space") return <group ref={group} position={world.center}>
+  return <group ref={group} position={world.center}>
     <group onClick={e=>{e.stopPropagation();onSelect(id)}}
       onPointerOver={e=>{e.stopPropagation();setHover(true);document.body.style.cursor="pointer"}}
       onPointerOut={()=>{setHover(false);document.body.style.cursor="auto"}}>
-      <SpaceWorld stage={stage} reducedMotion={reducedMotion}/>
-      <mesh visible={false}><sphereGeometry args={[1.9,12,12]}/><meshBasicMaterial transparent opacity={0}/></mesh>
+      {id==="space"?<SpaceWorld stage={stage} reducedMotion={reducedMotion}/>
+         :<OtherWorld id={id as OtherWorldId} stage={stage} reducedMotion={reducedMotion}/>}
+      <mesh position={[0,-.15,0]} renderOrder={-5}>
+        <sphereGeometry args={[1.51,12,10]}/>
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} color="#ffffff"/>
+      </mesh>
     </group>
-  </group>;
-  return <group ref={group} position={world.center}>
-    <Float speed={reducedMotion?0:.9} rotationIntensity={reducedMotion?0:.03} floatIntensity={0}>
-      <mesh ref={orb} onClick={e=>{e.stopPropagation();onSelect(id)}}
-        onPointerOver={e=>{e.stopPropagation();setHover(true);document.body.style.cursor="pointer"}}
-        onPointerOut={()=>{setHover(false);document.body.style.cursor="auto"}}>
-        <icosahedronGeometry args={[world.radius,4]}/>
-        <meshStandardMaterial color={world.ground} roughness={.8} metalness={.12}
-          emissive={world.glow} emissiveIntensity={.045+pct*.21}/>
-      </mesh>
-      <mesh scale={1.11}>
-        <sphereGeometry args={[world.radius,32,24]}/>
-        <meshBasicMaterial color={world.glow} transparent opacity={.035+pct*.035} side={THREE.BackSide} depthWrite={false}/>
-      </mesh>
-      <mesh rotation={[0,0,.15]} position={[0,top,0]}>
-        <cylinderGeometry args={[.88,.99,.14,36]}/>
-        <meshStandardMaterial color={world.accent} roughness={.9} emissive={world.glow} emissiveIntensity={.07+pct*.13}/>
-      </mesh>
-      {id==="ocean"&&<>
-        <group position={[0,top+.15,0]}>
-          <mesh rotation={[Math.PI/2,0,0]}><torusGeometry args={[.72,.08,9,50]}/><meshStandardMaterial color="#60d7d6" emissive="#2a9ca7" emissiveIntensity={.18+stage*.23}/></mesh>
-          {Array.from({length:8},(_,i)=>{
-            const a=i*Math.PI/4;
-            const h=.2+(i%3)*.15;
-            return <mesh key={i} position={[Math.cos(a)*.55,h/2,Math.sin(a)*.55]}>
-              <coneGeometry args={[.085,h,6]}/>
-              <meshStandardMaterial color={i%2?"#ffadad":"#91f1c8"} emissive="#87ffda" emissiveIntensity={stage>=1?.42:.04}/>
-            </mesh>;
-          })}
-          {stage>=2&&Array.from({length:5},(_,i)=><mesh key={i} position={[Math.sin(i*2)*.7,.2+i*.05,Math.cos(i*2)*.6]}><sphereGeometry args={[.075,10,8]}/><meshStandardMaterial color="#bffff1" emissive="#a2f7ea" emissiveIntensity={.55}/></mesh>)}
-          {stage>=3&&<mesh position={[0,.52,0]} rotation={[0,0,.2]}><capsuleGeometry args={[.17,.33,6,12]}/><meshStandardMaterial color="#ffdfa9" metalness={.15}/></mesh>}
-        </group>
-      </>}
-      {id==="city"&&<group position={[0,top,0]}>
-        {Array.from({length:12},(_,i)=>{
-          const a=i*2.4;const h=.2+(i%4)*.14+(stage>=1?.11:0);
-          return <mesh key={i} position={[Math.cos(a)*.62,h/2,Math.sin(a)*.62]}>
-            <boxGeometry args={[.17,h,.19]}/>
-            <meshStandardMaterial color={i%3===0?"#a9d6b1":"#f4d2a1"} emissive={world.glow} emissiveIntensity={stage>=2?.55:.04}/>
-          </mesh>;
-        })}
-        {stage>=2&&<mesh position={[0,.15,0]} rotation={[-Math.PI/2,0,0]}><torusGeometry args={[.48,.045,8,60]}/><meshBasicMaterial color="#baffc2"/></mesh>}
-        {stage>=3&&<mesh position={[0,.47,.15]}><sphereGeometry args={[.11,10,10]}/><meshBasicMaterial color="#ffecae"/></mesh>}
-      </group>}
-      {id==="invent"&&<group position={[0,top,0]}>
-        <mesh position={[0,.3,0]}><boxGeometry args={[.8,.58,.65]}/><meshStandardMaterial color="#f5a9c5" roughness={.75} emissive={world.glow} emissiveIntensity={.06+stage*.19}/></mesh>
-        <mesh position={[0,.67,0]} rotation={[0,0,Math.PI/4]}><boxGeometry args={[.66,.66,.66]}/><meshStandardMaterial color="#e9c5ff" metalness={.15}/></mesh>
-        {stage>=1&&<mesh position={[-.53,.28,.45]} rotation={[0,0,.4]}><cylinderGeometry args={[.06,.13,.42,8]}/><meshStandardMaterial color="#ffedbd"/></mesh>}
-        {stage>=2&&<mesh position={[.46,.56,.47]}><octahedronGeometry args={[.21,0]}/><meshStandardMaterial color="#aeffdf" emissive="#92f8db" emissiveIntensity={.65}/></mesh>}
-        {stage>=3&&<Sparkles count={28} speed={reducedMotion?0:.4} scale={2.4} size={2.5} color="#ffb8d7"/>}
-      </group>}
-    </Float>
   </group>;
 }
 
