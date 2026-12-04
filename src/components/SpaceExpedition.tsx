@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Compass, Crosshair, Eye, Globe2, RotateCcw, Sparkles, X } from "lucide-react";
 import { ExpeditionScene, SceneBoundary, type StationId } from "./ExpeditionScene";
 
@@ -82,7 +82,7 @@ export default function SpaceExpedition(){
  const [reducedMotion,setReducedMotion]=useState(false);
  const [quality,setQuality]=useState<"high"|"low">("high");
  const [canRender,setCanRender]=useState(true);
- const stage=completed.includes("rover")?3:completed.includes("gravity")?2:completed.includes("observatory")?1:0;
+ const stage=completed.length;
  const isAz=language==="az";
  useEffect(()=>{
    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -104,7 +104,7 @@ export default function SpaceExpedition(){
   <div className="expedition-scene">
    {canRender?<SceneBoundary fallback={<div className="expedition-fallback"/>}>
     <Suspense fallback={<div className="expedition-fallback"/>}>
-     <ExpeditionScene station={station} onChoose={choose} awakened={stage} reducedMotion={reducedMotion||quality==="low"}/>
+     <ExpeditionScene station={station} onChoose={choose} awakened={stage} reducedMotion={reducedMotion} quality={quality}/>
     </Suspense>
    </SceneBoundary>:<div className="expedition-fallback"/>}
   </div>
