@@ -19,13 +19,20 @@ Wonder → curiosity → agency → empathy → collaboration → pride → poss
 - **World inhabitants:** Helpers with authentic needs; no fear-based disaster or villain.
 - **Human mentor:** Guides experiments, inclusion, debate, reflection, and safety.
 
-## Opening cutscene (45–60 sec; skippable)
+## Opening cutscene (approximately 40 sec to final choice; skippable)
 
-1. **Dark and quiet:** A single glow expands into four floating worlds. Faint traces of broken paths are visible.
-2. **Fly-through:** Quiet space observatory, still ocean, sleeping city, empty inventor workshop. Tiny details move.
-3. **Robo appears:** “There you are! These worlds used to help each other grow. But their paths have gone quiet.”
-4. **The spark:** A child touches an old star map. A line of light responds.
-5. **Hand over control:** Robo says, “Every explorer notices something different. What do you see first?” The orbitable map opens.
+This is a **cinematic prologue, not a generic marketing hero**. The learner can skip, pause, navigate chapters, read all dialogue as captions, and use reduced motion. Its final chapter waits for the learner's choice.
+
+1. **Once they grew together** — a wide, quiet shot of four separate worlds; the narration recalls the time they shared discoveries.
+2. **The silence** — camera slowly approaches an observatory still searching, its messages no longer connecting.
+3. **The distance** — camera moves toward the ocean; the narration reveals that each world has something different to share.
+4. **A signal** — the still city comes into view, and Robo appears: “There you are! I'm Robo. The worlds used to help each other grow. But their paths have gone quiet.”
+5. **The star map** — the workshop comes into view. Robo says every explorer notices something different, whether they observe patterns, imagine, build or tell stories. An interactive star-map cue invites the child to respond.
+6. **Hand over control** — camera pulls out to the network. Robo asks: “What do you see first?” The child chooses to follow the Space observatory's first signal or explore the four-world network.
+
+The star-map interaction is optional: if the viewer simply watches, the story advances. The movie should give the learner *wonder, a reason, a companion and a choice*, not attempt to teach the entire curriculum in one opening.
+
+*Implementation:* `src/components/CinematicIntro.tsx` + `src/components/UniverseNetwork.tsx`. No autoplay sound. Any ambient sound is opt-in; all lines remain readable.
 
 ## Act I — Discover (Weeks 1–3)
 
