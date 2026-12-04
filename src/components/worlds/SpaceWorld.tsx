@@ -1,6 +1,6 @@
 "use client";
 
-import { Float, Sparkles, useGLTF } from "@react-three/drei";
+import { Sparkles, useGLTF, useTexture } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -40,6 +40,15 @@ function Model({name,position=[0,0,0],size=1,rotation=[0,0,0]}:{
 }
 
 function FloatingBedrock(){
+  const [diffuse,normal,rough]=useTexture([
+    "/textures/rock_ground_02_diff_1k.jpg",
+    "/textures/rock_ground_02_nor_gl_1k.jpg",
+    "/textures/rock_ground_02_rough_1k.jpg"
+  ]);
+  useMemo(()=>{
+    [diffuse,normal,rough].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.3,1.7);t.needsUpdate=true;});
+    diffuse.colorSpace=THREE.SRGBColorSpace;
+  },[diffuse,normal,rough]);
   const geometry=useMemo(()=>{
     const g=new THREE.CylinderGeometry(2.19,1.18,1.45,15,8);
     const p=g.attributes.position as THREE.BufferAttribute;
@@ -57,11 +66,11 @@ function FloatingBedrock(){
   },[]);
   return <group>
     <mesh geometry={geometry} position={[0,-.76,0]} receiveShadow castShadow>
-      <meshStandardMaterial color="#3c434a" metalness={.1} roughness={.96} flatShading />
+      <meshStandardMaterial color="#b6b7b4" map={diffuse} normalMap={normal} normalScale={new THREE.Vector2(.36,.36)} roughnessMap={rough} metalness={.04} roughness={.92}/>
     </mesh>
     <mesh position={[0,-.06,0]} receiveShadow castShadow>
       <cylinderGeometry args={[2.09,2.13,.1,15]}/>
-      <meshStandardMaterial color="#5c6467" roughness={.94}/>
+      <meshStandardMaterial color="#a9adb0" map={diffuse} normalMap={normal} normalScale={new THREE.Vector2(.26,.26)} roughnessMap={rough} roughness={.98}/>
     </mesh>
     {/* Extruded ledges break the perfectly symmetrical silhouette */}
     {[0,1,2,3,4,5,6,7].map(i=>{
