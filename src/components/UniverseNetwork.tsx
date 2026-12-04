@@ -170,8 +170,8 @@ function BuilderHub({enabled,reducedMotion}:{enabled:boolean;reducedMotion:boole
   </group>;
 }
 
-export default function UniverseNetwork({selected,onSelect,intro,previewWeek,reducedMotion,exploreView,station}:{
-  selected:WorldId|null;onSelect:(id:WorldId)=>void;intro:boolean;previewWeek:number;reducedMotion:boolean;exploreView:boolean;station:"observatory"|"landing"|"rover";
+export default function UniverseNetwork({selected,onSelect,intro,previewWeek,reducedMotion,exploreView,station,cinematicStep}:{
+  selected:WorldId|null;onSelect:(id:WorldId)=>void;intro:boolean;previewWeek:number;reducedMotion:boolean;exploreView:boolean;station:"observatory"|"landing"|"rover";cinematicStep:number;
 }){
   const {camera}=useThree();
   const position=useMemo(()=>new THREE.Vector3(),[]);
@@ -186,7 +186,21 @@ export default function UniverseNetwork({selected,onSelect,intro,previewWeek,red
       landing:{offset:[2.35,.95,2.9],focus:[1.05,.17,.1]},
       rover:{offset:[2.15,.6,2.05],focus:[1.1,.08,.55]}
     } as const;
-    if(exploreView&&selected==="space"){
+    if(intro){
+      // Sequential, low-acceleration film shots following the canonical story bible.
+      // Each shot reveals a real environment, never replacing the map with a video.
+      const shots=[
+        {pos:[0,.3,22],target:[0,0,-2.5]},
+        {pos:[-4.3,2.8,10.2],target:[-4.4,1.25,-2]},
+        {pos:[4.7,2.4,11.8],target:[4.5,1.3,-2.6]},
+        {pos:[4.05,-1.5,12],target:[4.15,-2.45,-2.3]},
+        {pos:[-3.85,-1.4,11.4],target:[-4.05,-2.5,-2.1]},
+        {pos:[0,.1,18],target:[0,-.1,-2.5]}
+      ];
+      const shot=shots[Math.min(cinematicStep,shots.length-1)];
+      position.set(...shot.pos as [number,number,number]);
+      lookAt.current.lerp(new THREE.Vector3(...shot.target),Math.min(1,delta*(reducedMotion?9:.55)));
+    }else if(exploreView&&selected==="space"){
       const shot=shots[station];
       position.set(space[0]+shot.offset[0],space[1]+shot.offset[1],space[2]+shot.offset[2]);
       const focus=new THREE.Vector3(space[0]+shot.focus[0],space[1]+shot.focus[1],space[2]+shot.focus[2]);
@@ -198,7 +212,7 @@ export default function UniverseNetwork({selected,onSelect,intro,previewWeek,red
       const focus=chosen?new THREE.Vector3(chosen.center[0]*.3,chosen.center[1]*.23,-2):new THREE.Vector3(0,0,-2);
       lookAt.current.lerp(focus,Math.min(1,delta*2));
     }
-    camera.position.lerp(position,Math.min(1,delta*(reducedMotion?8:exploreView?1.65:intro?.6:1.3)));
+    camera.position.lerp(position,Math.min(1,delta*(reducedMotion?8:intro?.55:exploreView?1.65:1.3)));
     camera.lookAt(lookAt.current);
   });
   return <>
