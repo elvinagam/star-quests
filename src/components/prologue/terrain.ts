@@ -53,7 +53,8 @@ export function buildIslandGeometry(spec: IslandSpec, segments: number) {
     c.lerp(moss, smoothstep(0.72, 0.9, ny) * smoothstep(1.2, 3, y));
     c.lerp(sand, smoothstep(1.6, 0.4, y) * smoothstep(0.6, 0.85, ny));
     colors.set([c.r, c.g, c.b], i * 3);
-    uvs.set([x * 0.07, z * 0.07 + y * 0.05], i * 2);
+    // top-down UVs on gentle ground, wrapped-around UVs on cliffs (no smearing down steep faces)
+    uvs.set(ny > 0.6 ? [x * 0.07, z * 0.07] : [Math.atan2(z, x) * spec.radius * 0.07, y * 0.07], i * 2);
   }
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   geo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
