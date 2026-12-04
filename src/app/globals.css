@@ -151,3 +151,18 @@
 .story-reveal button,.journal-next{display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid #e8d4ae;background:transparent;color:#e8d4ae;font-size:12px;font-weight:800;padding:5px 0 9px}
 .journal-next{margin-top:18px}
 @media(max-width:600px){.story-reveal{left:18px;right:18px;max-width:none;bottom:150px;padding:17px}.story-reveal p{font-size:13px}.journal-dialog{padding:26px 22px}.journal-choices button{font-size:12px}}
+
+/* The hub is an exploration dossier, not a row of toy cards. */
+.map-heading .eyebrow{color:#d7c4a5;letter-spacing:.22em}
+.map-heading h1{font-family:Outfit,sans-serif;letter-spacing:-.055em;font-weight:600}
+.map-heading p:not(.eyebrow){color:#c1cbd4;max-width:570px}
+.world-nav{gap:12px}
+.world-card{border-radius:5px;border-color:#8da4b34f;background:linear-gradient(145deg,#1b2a3edb,#0d1929ef);box-shadow:0 20px 48px #0007;min-height:108px;padding:19px}
+.world-card:hover,.world-card.active{background:linear-gradient(145deg,#304759eb,#142738f5);transform:translateY(-3px)}
+.world-symbol{display:grid;place-items:center;width:40px;height:45px;font:400 40px 'Outfit',sans-serif;color:var(--accent);text-shadow:0 0 20px #ffffff27}
+.world-copy strong{font:600 16px Outfit,sans-serif;letter-spacing:-.012em}
+.world-copy small{color:#a9bbc6}
+.world-index{letter-spacing:.16em}
+.quest-panel{background:linear-gradient(155deg,#162938f5,#0b1b2afa 72%);border-left-color:#b9ccd850}
+.quest-kicker{color:#e0c49d}
+@media(max-width:730px){.world-card{min-height:88px}.world-symbol{font-size:30px;width:32px}.world-copy strong{font-size:15px}}
