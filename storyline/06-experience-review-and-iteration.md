@@ -56,7 +56,7 @@ The film auto-advances through beats, stops at the final decision, supports dire
 
 ## What is intentionally not finished
 
-1. High-end unified environment art for Ocean, City and Young Innovators (still illustrative placeholders).
+1. Ocean, City and Young Innovators now have GLB-backed physical landmasses and architectural/marine/creative assets, replacing toy spheres. Their art is **not yet high-end** and needs asset-level composition, lighting and real browser visual QA.
 2. Model-based Robo hologram, voice performances, custom orchestral soundtrack, and precisely timed film sound design.
 3. In-world physical bridge construction, class-level synchronized progression and season finale.
 4. Real data upload, consent, mentor permissions, or profile persistence.
