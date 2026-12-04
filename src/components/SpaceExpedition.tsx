@@ -74,11 +74,33 @@ function RoverMission({language,onComplete}:{language:Language;onComplete:()=>vo
  </>;
 }
 
+const journalChoices:Record<Mission,{en:string[];az:string[];impactEn:string;impactAz:string;next:StationId}>={
+ observatory:{
+  en:["I noticed a pattern.","I changed my mind after evidence.","I want to learn how AI makes mistakes."],
+  az:["Bir nümunə gördüm.","Dəlildən sonra fikrimi dəyişdim.","AI-ın niyə səhv etdiyini öyrənmək istəyirəm."],
+  impactEn:"The observatory lens begins to glow. One small signal is awake.",
+  impactAz:"Rəsədxananın linzası işıldayır. Kiçik bir siqnal oyanıb.",next:"gravity"
+ },
+ gravity:{
+  en:["My prediction surprised me.","I compared results across worlds.","I'd like to test something different."],
+  az:["Nəticə məni təəccübləndirdi.","Dünyaların nəticələrini müqayisə etdim.","Başqa bir şeyi sınamaq istəyirəm."],
+  impactEn:"The orbital instruments stir. The outpost has another clue.",
+  impactAz:"Orbital cihazlar hərəkətə gəlir. Stansiyada yeni bir ipucu var.",next:"rover"
+ },
+ rover:{
+  en:["I improved my first idea.","I considered the obstacles.","I want to build a physical prototype."],
+  az:["İlk fikrimi təkmilləşdirdim.","Maneələri nəzərə aldım.","Həqiqi bir prototip qurmaq istəyirəm."],
+  impactEn:"The rover responds. A faint line points toward the Ocean. The class can explore that connection together.",
+  impactAz:"Rover hərəkətə gəlir. İncə bir işıq yolu Okeana işarə edir. Sinif bu əlaqəni birlikdə kəşf edə bilər.",next:"overview"
+ }
+};
 export default function SpaceExpedition(){
  const [language,setLanguage]=useState<Language>("en");
  const [station,setStation]=useState<StationId>("overview");
  const [mission,setMission]=useState<Mission|null>(null);
  const [completed,setCompleted]=useState<Mission[]>([]);
+ const [journalMission,setJournalMission]=useState<Mission|null>(null);
+ const [storyReveal,setStoryReveal]=useState<Mission|null>(null);
  const [reducedMotion,setReducedMotion]=useState(false);
  const [quality,setQuality]=useState<"high"|"low">("high");
  const [canRender,setCanRender]=useState(true);
@@ -96,9 +118,15 @@ export default function SpaceExpedition(){
    if(e.key==="3")setStation("rover");
   };
   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
- },[mission]);
- const choose=(s:StationId)=>{setStation(s);setMission(null)};
- const finish=(id:Mission)=>setCompleted(prev=>prev.includes(id)?prev:[...prev,id]);
+ },[mission,journalMission,storyReveal]);
+ const choose=(s:StationId)=>{setStation(s);setMission(null);setStoryReveal(null)};
+ const finish=(id:Mission)=>{if(!completed.includes(id))setJournalMission(id)};
+ const commitJournal=()=>{
+   if(!journalMission)return;
+   const id=journalMission;
+   setCompleted(prev=>prev.includes(id)?prev:[...prev,id]);
+   setJournalMission(null);setMission(null);setStation(journalChoices[id].next);setStoryReveal(id);
+ };
  const headerLabel=mission?learning[mission][isAz?"az":"en"]:station==="overview"?(isAz?"Kosmos kəşfiyyatçıları":"Space Explorers"):learning[station][isAz?"az":"en"];
  return <main className="expedition">
   <div className="expedition-scene">
@@ -116,7 +144,7 @@ export default function SpaceExpedition(){
   {station==="overview"&&!mission?<section className="expedition-hero">
    <p className="expedition-eyebrow">{isAz?"ULDUZ · KƏŞF DÜNYASI":"ULDUZ · THE DISCOVERY UNIVERSE"}</p>
    <h1>{isAz?"Naməlumu":"Into the"}<br/><em>{isAz?"kəşf et.":"unknown."}</em></h1>
-   <p>{isAz?"Ulduzların arasında tədqiqat stansiyası səni gözləyir. Müşahidə et, sına və öz kəşflərinlə onu canlandır.":"An isolated research outpost is waiting among the stars. Observe, experiment, and bring it back to life through your discoveries."}</p>
+   <p>{isAz?"Ulduzların arasında səssiz bir tədqiqat stansiyası var. Robo ilk siqnalı eşidib. Sən nəyi kəşf edəcəksən?":"A silent research outpost waits among the stars. Robo has detected a faint signal. What will you discover first?"}</p>
    <button className="expedition-primary" onClick={()=>choose("observatory")}>{isAz?"Rəsədxanaya yaxınlaş":"Approach the observatory"} <ArrowRight size={17}/></button>
   </section>:!mission?<div className="expedition-location">
     <span>{isAz?"KƏŞF MƏNTƏQƏSİ":"EXPLORATION POINT"} 0{station==="observatory"?1:station==="gravity"?2:3}</span>
@@ -130,7 +158,19 @@ export default function SpaceExpedition(){
       {id:"gravity",en:"Gravity Lab",az:"Cazibə",icon:"◌"},
       {id:"rover",en:"Rover Bay",az:"Rover",icon:"⌁"}] as const).map(n=><button key={n.id} onClick={()=>choose(n.id)} className={station===n.id?"selected":""}><span className="nav-symbol">{n.icon}</span><span>{isAz?n.az:n.en}</span>{n.id!=="overview"&&completed.includes(n.id)&&<Check size={12}/>}</button>)}
   </nav>
-  <div className="expedition-bottom"><span>{isAz?"Sürüklə: fırlat · Siçan çarxı: yaxınlaş · 1–3: məntəqələr":"Drag to orbit · Scroll/pinch to zoom · 1–3 for locations"}</span><span>{completed.length} / 3 {isAz?"kəşf tamamlandı":"discoveries completed"}</span></div>
+  <div className="expedition-bottom"><span>{isAz?"Sürüklə: fırlat · Siçan çarxı: yaxınlaş · 1–3: məntəqələr":"Drag to orbit · Scroll/pinch to zoom · 1–3 for locations"}</span><span>{completed.length} / 3 {isAz?"məşq kəşfi":"practice discoveries"} · {isAz?"Mentor təsdiqi ayrıca aparılır":"Mentor confirmation happens separately"}</span></div>
+  {storyReveal&&!mission&&<div className="story-reveal" role="status">
+     <div><span className="story-reveal-kicker">✧ {isAz?"DÜNYA CANLANIR":"THE WORLD RESPONDS"}</span><p>{journalChoices[storyReveal][isAz?"impactAz":"impactEn"]}</p><button onClick={()=>setStoryReveal(null)}>{isAz?"Kəşfə davam et":"Continue exploring"} <ChevronRight size={15}/></button></div>
+   </div>}
+  {journalMission&&<div className="journal-backdrop" role="dialog" aria-modal="true" aria-label={isAz?"Kəşf gündəliyi":"Discovery journal"}>
+    <div className="journal-dialog">
+      <span className="journal-eyebrow">✦ {isAz?"KƏŞF GÜNDƏLİYİ":"DISCOVERY JOURNAL"} · {learning[journalMission].num}</span>
+      <h2>{isAz?"Nə diqqətini çəkdi?":"What did you notice?"}</h2>
+      <p>{isAz?"Hər kəşf fərqli başlaya bilər. Sənə ən uyğun fikri seç. Bu, qiymət deyil.":"Different explorers notice different things. Choose what rings true for you. This isn't a grade."}</p>
+      <div className="journal-choices">{journalChoices[journalMission][isAz?"az":"en"].map((choice,i)=><button key={i} onClick={commitJournal}><span>0{i+1}</span>{choice}<ArrowRight size={15}/></button>)}</div>
+      <button className="journal-later" onClick={()=>setJournalMission(null)}>{isAz?"Düşünmək üçün daha çox vaxt":"I want more time to think"}</button>
+    </div>
+   </div>}
   {mission&&<div className="expedition-panel-layer" onMouseDown={e=>{if(e.target===e.currentTarget)setMission(null)}}>
    <aside className="expedition-panel" aria-label={headerLabel}>
      <div className="panel-close-row"><span>{isAz?"KƏŞF MISSİYASI":"DISCOVERY MISSION"} · {learning[mission].num}</span><button onClick={()=>setMission(null)} aria-label="Close mission"><X size={20}/></button></div>
