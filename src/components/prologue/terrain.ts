@@ -75,7 +75,7 @@ export function scatter(spec: IslandSpec, count: number, avoid: { x: number; z: 
     const slope = Math.abs(islandHeight(spec, x + 0.8, z) - y) + Math.abs(islandHeight(spec, x, z + 0.8) - y);
     if (slope > 0.9) continue;
     if (avoid.some(p => Math.hypot(x - p.x, z - p.z) < p.r)) continue;
-    out.push({ x, y, z, s: 0.7 + Math.abs(Math.sin(i * 3.1)) * 0.8, r: ang * 7 });
+    out.push({ x, y, z, s: 0.45 + Math.abs(Math.sin(i * 3.1)) * 0.55, r: ang * 7 });
   }
   return out;
 }

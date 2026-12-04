@@ -111,7 +111,11 @@ export default function Prologue() {
     const q = new URLSearchParams(window.location.search);
     if (q.get("quality") === "low") setHigh(false);
     const at = q.get("t");
-    if (at) { setPhase(Number(at) >= END ? "menu" : "playing"); t.seek(Number(at), false); if (Number(at) < END) t.play(); }
+    if (at) {
+      setPhase(Number(at) >= END ? "menu" : "playing");
+      t.seek(Number(at), false);
+      if (Number(at) < END && q.get("hold") !== "1") t.play();
+    }
     return () => { t.kill(); score.dispose(); };
   }, [build, score]);
 

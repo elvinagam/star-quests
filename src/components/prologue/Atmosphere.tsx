@@ -17,7 +17,7 @@ export function NightSky({ high }: { high: boolean }) {
   }), []);
   const moonDir = useMemo(() => MOON_POS.clone().normalize(), []);
   return <>
-    <Environment files={NIGHT_HDRI} background backgroundIntensity={0.55} environmentIntensity={0.55} backgroundRotation={[0, 2.2, 0]} environmentRotation={[0, 2.2, 0]} />
+    <Environment files={NIGHT_HDRI} background backgroundIntensity={0.16} environmentIntensity={0.45} backgroundRotation={[0, 2.2, 0]} environmentRotation={[0, 2.2, 0]} />
     <Stars radius={900} depth={200} count={high ? 6000 : 2500} factor={18} saturation={0.1} fade speed={0.15} />
     <mesh position={MOON_POS} material={moonMat}><sphereGeometry args={[26, 48, 24]} /></mesh>
     <sprite position={MOON_POS} scale={[260, 260, 1]} material={haloMat} />
