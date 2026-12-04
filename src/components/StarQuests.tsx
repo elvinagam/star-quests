@@ -1,10 +1,11 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Component, Suspense, useEffect, useState } from "react";
+import { Component, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Globe2, RotateCcw, SkipForward, Volume2, VolumeX, X } from "lucide-react";
 import UniverseNetwork from "./UniverseNetwork";
+import CinematicIntro from "./CinematicIntro";
 
 type WorldId = "space" | "ocean" | "city" | "invent";
 type Language = "en" | "az";
@@ -46,47 +47,58 @@ function label(en:string,az:string,language:Language){return language==="az"?az:
 export default function StarQuests(){
   const [language,setLanguage]=useState<Language>("en");
   const [intro,setIntro]=useState(true);
+  const [cinematicStep,setCinematicStep]=useState(0);
   const [selected,setSelected]=useState<WorldId|null>(null);
   const [exploreView,setExploreView]=useState(false);
   const [station,setStation]=useState<"observatory"|"landing"|"rover">("observatory");
   const previewWeek=0;
   const [sound,setSound]=useState(false);
+  const audioRef=useRef<{context:AudioContext;oscillators:OscillatorNode[]}|null>(null);
+  const toggleSound=useCallback(()=>{
+    if(audioRef.current){audioRef.current.oscillators.forEach(osc=>osc.stop());void audioRef.current.context.close();audioRef.current=null;setSound(false);return;}
+    const AudioContextClass=window.AudioContext;
+    if(!AudioContextClass)return;
+    const context=new AudioContextClass();
+    const oscillators=[73.42,110,146.83].map((frequency,index)=>{
+      const osc=context.createOscillator();const gain=context.createGain();
+      osc.type=index===2?"sine":"triangle";osc.frequency.value=frequency;
+      gain.gain.value=index===0?.009:.004;
+      osc.connect(gain);gain.connect(context.destination);osc.start();return osc;
+    });
+    audioRef.current={context,oscillators};void context.resume();setSound(true);
+  },[]);
+  const finishIntro=useCallback(()=>{setIntro(false);setSound(false);if(audioRef.current){audioRef.current.oscillators.forEach(osc=>osc.stop());void audioRef.current.context.close();audioRef.current=null;}},[]);
   const [hasWebGL,setHasWebGL]=useState(true);
   const [reducedMotion,setReducedMotion]=useState(false);
   useEffect(()=>{
     const media=window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(media.matches);
     try{const canvas=document.createElement("canvas");setHasWebGL(!!(canvas.getContext("webgl2")||canvas.getContext("webgl")));}catch{setHasWebGL(false)}
-    if(media.matches) setIntro(false);
+    if(media.matches) {setCinematicStep(5);}
   },[]);
-  useEffect(()=>{if(!intro)return;const timer=window.setTimeout(()=>setIntro(false),5500);return()=>window.clearTimeout(timer)},[intro]);
+  useEffect(()=>()=>{if(audioRef.current){audioRef.current.oscillators.forEach(osc=>{try{osc.stop()}catch{}});void audioRef.current.context.close();audioRef.current=null;}},[]);
   const world=worlds.find(w=>w.id===selected);
   return <main className="app">
     <div className="scene" aria-hidden="true">
       {hasWebGL?<CanvasErrorBoundary fallback={<div className="scene-fallback"/>}>
         <Canvas shadows camera={{position:[0,0,24],fov:52,near:.1,far:150}} dpr={[1,1.65]} gl={{antialias:true,powerPreference:"high-performance"}} fallback={<div className="scene-fallback"/>}>
-          <Suspense fallback={null}><UniverseNetwork selected={selected} intro={intro} previewWeek={previewWeek} reducedMotion={reducedMotion} exploreView={exploreView} station={station} onSelect={id=>{setIntro(false);setSelected(id);setExploreView(false)}}/></Suspense>
+          <Suspense fallback={null}><UniverseNetwork selected={selected} intro={intro} previewWeek={previewWeek} reducedMotion={reducedMotion} exploreView={exploreView} station={station} cinematicStep={cinematicStep} onSelect={id=>{finishIntro();setSelected(id);setExploreView(false)}}/></Suspense>
         </Canvas>
       </CanvasErrorBoundary>:<div className="scene-fallback"/>}
     </div>
     <div className="vignette" aria-hidden="true"/>
-    <header className="topbar">
-      <a className="brand" href="/" aria-label="Star Quests home" onClick={e=>{e.preventDefault();setIntro(true);setSelected(null);setExploreView(false)}}>
+    {!intro&&<header className="topbar">
+      <a className="brand" href="/" aria-label="Star Quests home" onClick={e=>{e.preventDefault();setCinematicStep(0);setIntro(true);setSelected(null);setExploreView(false)}}>
         <span className="brand-mark">✦</span><span><strong>ULDUZ</strong><small>DISCOVERY LAB</small></span>
       </a>
       <div className="top-actions">
         <span className="edition">THE DISCOVERY UNIVERSE <span className="edition-dot">✦</span> VOL. 01</span>
         <button className="utility" onClick={()=>setLanguage(v=>v==="en"?"az":"en")} aria-label="Switch language"><Globe2 size={15}/> {language.toUpperCase()}</button>
-        <button className="utility icon-only" onClick={()=>setSound(v=>!v)} aria-label={sound?"Disable soundtrack":"Soundtrack not yet available"} title="Narration and soundtrack coming next">{sound?<Volume2 size={17}/>:<VolumeX size={17}/>}</button>
+        
       </div>
     </header>
-    {intro?<section className="intro" aria-live="polite">
-      <p className="eyebrow appear first">✧ {label("SOMEWHERE AMONG THE STARS","ULDUZLARIN ARASINDA",language)} ✧</p>
-      <h1 className="intro-title appear second">{label("Every child carries","Hər uşağın içində",language)}<br/><em>{label("a universe.","bir kainat var.",language)}</em></h1>
-      <p className="intro-desc appear third">{label("Four worlds. Twelve weeks. Infinite possibilities. Your adventure is about to begin.","Dörd dünya. On iki həftə. Sonsuz imkanlar. Macəran indi başlayır.",language)}</p>
-      <button className="primary appear fourth" onClick={()=>setIntro(false)}>{label("Begin exploring","Kəşfə başla",language)} <ArrowRight size={17}/></button>
-      <button className="skip" onClick={()=>setIntro(false)}><SkipForward size={13}/>{label("Skip intro","Keç",language)}</button>
-    </section>:<>
+    }
+    {intro?<CinematicIntro language={language} step={cinematicStep} setStep={setCinematicStep} reducedMotion={reducedMotion} sound={sound} onToggleSound={toggleSound} onFinish={finishIntro} onEnterSpace={()=>{finishIntro();window.location.assign("/space")}}/>:<>
       {!world?<section className="map-heading">
         <p className="eyebrow">✦ {label("WELCOME, EXPLORER","XOŞ GƏLDİN, KƏŞFİYYATÇI",language)}</p>
         <h1>{label("Explore the","Dünyaları",language)} <em>{label("universe.","kəşf et.",language)}</em></h1>
@@ -134,6 +146,6 @@ export default function StarQuests(){
         </aside>
       </div>}
     </>}
-    <footer className="footer"><span>✦ {label("CURIOSITY IS YOUR SUPERPOWER","MARAQ SƏNİN SUPER GÜCÜNDÜR",language)}</span><button onClick={()=>{setIntro(true);setSelected(null)}}><RotateCcw size={13}/> {label("Replay intro","Yenidən izlə",language)}</button><span className="footer-right">ULDUZ · 2026</span></footer>
+    {!intro&&<footer className="footer"><span>✦ {label("CURIOSITY IS YOUR SUPERPOWER","MARAQ SƏNİN SUPER GÜCÜNDÜR",language)}</span><button onClick={()=>{setCinematicStep(0);setIntro(true);setSelected(null)}}><RotateCcw size={13}/> {label("Replay intro","Yenidən izlə",language)}</button><span className="footer-right">ULDUZ · 2026</span></footer>}
   </main>;
 }
