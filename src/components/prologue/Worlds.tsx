@@ -18,7 +18,7 @@ function useRockMaterial(tint = "#ffffff") {
   return useMemo(() => {
     for (const t of [diff, nor, rough]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; }
     diff.colorSpace = THREE.SRGBColorSpace;
-    return new THREE.MeshStandardMaterial({ color: tint, vertexColors: true, map: diff, normalMap: nor, roughnessMap: rough, normalScale: new THREE.Vector2(1.2, 1.2), roughness: 1, metalness: 0 });
+    return new THREE.MeshStandardMaterial({ color: tint, vertexColors: true, map: diff, normalMap: nor, roughnessMap: rough, normalScale: new THREE.Vector2(0.55, 0.55), roughness: 1, metalness: 0 });
   }, [diff, nor, rough, tint]);
 }
 
@@ -78,7 +78,7 @@ export function SpaceWorld({ film, high }: { film: Film; high: boolean }) {
     m.window.emissiveIntensity = 0.02 + L * 3.2 * f;
     m.lamp.emissiveIntensity = 0.02 + L * 4 * f;
     m.lens.emissiveIntensity = L * 4;
-    m.beam.opacity = L * 0.11 * (0.85 + 0.15 * Math.sin(t * 1.3));
+    m.beam.opacity = THREE.MathUtils.smoothstep(L, 0.85, 1) * 0.11 * (0.85 + 0.15 * Math.sin(t * 1.3));
     m.beacon.emissiveIntensity = (Math.sin(t * 2.6) > 0.7 ? 6 : 0.1) * Math.max(L, 0.15);
     if (warm.current) warm.current.intensity = L * 60 * f;
     if (dome.current) dome.current.rotation.y = -0.4 + Math.sin(t * 0.05) * 0.1;

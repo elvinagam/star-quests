@@ -39,7 +39,7 @@ export function LightPath({ film }: { film: Film }) {
       let lit = platformLight(film, i);
       if (i === 0) lit = Math.max(lit, 0.25 * flickerAt(t * 0.4, 3) + film.robo.power * 0.6);
       if (film.invite > 0 && i >= 1 && i <= 3) lit = Math.max(lit, film.invite * (0.35 + 0.35 * Math.sin(t * 2.4 - i * 0.9)));
-      lampMats[i].emissiveIntensity = 0.02 + lit * 5;
+      lampMats[i].emissiveIntensity = 0.02 + lit * 3.2;
     });
     stripMats.forEach((m, i) => {
       let lit = Math.min(platformLight(film, i), platformLight(film, i + 1));
@@ -75,7 +75,7 @@ export function LightPath({ film }: { film: Film }) {
     {/* The last light: Robo's lantern on the first platform */}
     <group position={[PLATFORMS[0].x - 1.5, PLATFORM_Y, PLATFORMS[0].z - 1.2]}>
       <mesh material={shared.iron} position={[0, 1.4, 0]}><cylinderGeometry args={[0.05, 0.08, 2.8, 8]} /></mesh>
-      <mesh material={lampMats[0]} position={[0, 2.95, 0]}><sphereGeometry args={[0.2, 14, 14]} /></mesh>
+      <mesh material={lampMats[0]} position={[0, 2.95, 0]}><sphereGeometry args={[0.13, 14, 14]} /></mesh>
       <pointLight ref={lantern} position={[0, 2.9, 0]} color="#ffb76b" distance={16} decay={2} intensity={6} />
     </group>
   </group>;
