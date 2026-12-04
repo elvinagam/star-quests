@@ -63,11 +63,15 @@ for (const s of SHOTS) {
   const file = join(out, `${s.name}.png`);
   // Software GL can take tens of seconds per frame; give the capture room.
   await page.screenshot({ path: file, timeout: 180000 });
-  const caption = await page.locator(".pq-line").first().textContent({ timeout: 500 }).catch(() => null);
+  const caption = await page.locator(".pq-line").first().innerText({ timeout: 500 }).then(t => t.replace(/\s*\n\s*/g, ": ")).catch(() => null);
   report.shots.push({ name: s.name, t: s.t ?? null, file, caption, ms: Date.now() - t0 });
   console.log(`✓ ${s.name}${caption ? ` — "${caption.trim()}"` : ""}`);
 }
 
+// Group repeats so the report stays readable (e.g. 14× voice 503 before AI Gateway credit is enabled).
+const group = list => Object.entries(list.reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), {})).map(([k, n]) => (n > 1 ? `${n}× ${k}` : k));
+report.consoleErrors = group(report.consoleErrors);
+report.failedRequests = group(report.failedRequests.map(u => u.replace(/\/api\/voice\/[^?]+/, "/api/voice/<id>")));
 writeFileSync(join(out, "report.json"), JSON.stringify(report, null, 2));
 console.log(`\n${report.shots.length} shots → ${out}/  ·  ${report.consoleErrors.length} console errors  ·  ${report.failedRequests.length} failed requests`);
 await browser.close();
