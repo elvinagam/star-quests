@@ -17,7 +17,7 @@ export function NightSky({ high }: { high: boolean }) {
   }), []);
   const moonDir = useMemo(() => MOON_POS.clone().normalize(), []);
   return <>
-    <Environment files={NIGHT_HDRI} background backgroundIntensity={0.16} environmentIntensity={0.45} backgroundRotation={[0, 2.2, 0]} environmentRotation={[0, 2.2, 0]} />
+    <Environment files={NIGHT_HDRI} background backgroundIntensity={0.11} environmentIntensity={0.45} backgroundRotation={[0, 2.2, 0]} environmentRotation={[0, 2.2, 0]} />
     <Stars radius={900} depth={200} count={high ? 6000 : 2500} factor={18} saturation={0.1} fade speed={0.15} />
     <mesh position={MOON_POS} material={moonMat}><sphereGeometry args={[26, 48, 24]} /></mesh>
     <sprite position={MOON_POS} scale={[260, 260, 1]} material={haloMat} />
@@ -49,7 +49,7 @@ export function Ocean({ high }: { high: boolean }) {
     const w = new Water(new THREE.PlaneGeometry(6000, 6000), {
       textureWidth: high ? 1024 : 512, textureHeight: high ? 1024 : 512,
       waterNormals: normals, sunDirection: MOON_POS.clone().normalize(),
-      sunColor: 0xdfe6ff, waterColor: 0x020c16, distortionScale: 2.4, fog: true, alpha: 1,
+      sunColor: 0xaab6d6, waterColor: 0x01070d, distortionScale: 3.4, fog: true, alpha: 1,
     });
     w.rotation.x = -Math.PI / 2;
     (w.material as THREE.ShaderMaterial).uniforms.size.value = 1.6;

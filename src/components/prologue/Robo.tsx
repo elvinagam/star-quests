@@ -17,8 +17,11 @@ export function RoboActor({ film }: { film: Film }) {
   const { scene, animations } = useGLTF("/prologue/RobotExpressive.glb");
   const model = useMemo(() => {
     const m = cloneSkinned(scene) as THREE.Object3D;
-    const box = new THREE.Box3().setFromObject(m);
-    m.scale.setScalar(2.05 / (box.max.y - box.min.y));
+    m.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(m, true);
+    const h = box.max.y - box.min.y;
+    m.scale.setScalar(h > 0.2 && h < 50 ? 2.05 / h : 0.5);
+    console.info("[robo] native height", h.toFixed(3));
     m.traverse(o => {
       if (!(o instanceof THREE.Mesh)) return;
       o.castShadow = true;

@@ -80,7 +80,7 @@ export function SpaceWorld({ film, high }: { film: Film; high: boolean }) {
     m.lens.emissiveIntensity = L * 4;
     m.beam.opacity = L * 0.11 * (0.85 + 0.15 * Math.sin(t * 1.3));
     m.beacon.emissiveIntensity = (Math.sin(t * 2.6) > 0.7 ? 6 : 0.1) * Math.max(L, 0.15);
-    if (warm.current) warm.current.intensity = L * 220 * f;
+    if (warm.current) warm.current.intensity = L * 60 * f;
     if (dome.current) dome.current.rotation.y = -0.4 + Math.sin(t * 0.05) * 0.1;
   });
   return <group position={c}>
@@ -121,7 +121,7 @@ export function SpaceWorld({ film, high }: { film: Film; high: boolean }) {
 /* ------------------------------------------------------------------ */
 /* OCEAN — the atoll and its fading reef                               */
 /* ------------------------------------------------------------------ */
-const OCEAN_SPEC: IslandSpec = { radius: 30, height: 3.6, seed: 4.2, kind: "ring" };
+const OCEAN_SPEC: IslandSpec = { radius: 30, height: 3.2, seed: 4.2, kind: "ring" };
 const reefFrag = /* glsl */`
 uniform float time; uniform float glow; varying vec2 vUv;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
@@ -190,7 +190,7 @@ function windowTexture(seed: number) {
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let y = 4; y < 128; y += 8) for (let x = 3; x < 64; x += 8) {
     const r = rnd();
-    if (r < 0.5) continue;
+    if (r < 0.62) continue;
     g.fillStyle = r > 0.9 ? "#bfe3ff" : r > 0.75 ? "#ffe3b3" : "#ffc77d";
     g.fillRect(x, y, 5, 4);
   }
@@ -220,7 +220,7 @@ export function CityWorld({ film, high }: { film: Film; high: boolean }) {
   const HEIGHTS = [7, 11, 16, 22, 30, 40];
   const classes = useMemo(() => HEIGHTS.map((h, k) => {
     const tex = windowTexture(11 + k * 97);
-    tex.repeat.set(1, h / 8);
+    tex.repeat.set(0.45, h / 56);
     return {
       h, geo: new THREE.BoxGeometry(1, h, 1).translate(0, h / 2, 0),
       mat: new THREE.MeshStandardMaterial({ color: "#1a1f27", metalness: 0.55, roughness: 0.38, emissive: "#ffffff", emissiveMap: tex, emissiveIntensity: 0 }),

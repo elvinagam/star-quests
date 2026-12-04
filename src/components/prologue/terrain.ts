@@ -23,10 +23,10 @@ export function islandHeight(spec: IslandSpec, x: number, z: number) {
     const dome = Math.pow(Math.max(0, 1 - d), 1.25);
     h = H * (0.42 * cliff + 0.58 * dome) + H * 0.16 * detail * smoothstep(1.0, 0.6, d);
   } else if (spec.kind === "plateau") {
-    h = H * smoothstep(1.03, 0.86, d) + 0.6 * detail * smoothstep(1, 0.8, d);
+    h = H * smoothstep(1.06, 0.8, d) - 1.2 * smoothstep(0.96, 1.1, d) + 0.6 * detail * smoothstep(1, 0.8, d);
   } else {
     const ring = Math.abs(d - 0.8);
-    h = H * smoothstep(0.2, 0.04, ring) + 1.2 * detail * smoothstep(0.24, 0.05, ring) - 1.8 * smoothstep(0.7, 0.2, d);
+    h = H * smoothstep(0.26, 0.03, ring) + 1.2 * detail * smoothstep(0.26, 0.05, ring) - 1.8 * smoothstep(0.7, 0.2, d) - 1.5 * smoothstep(0.95, 1.15, d);
   }
   if (spec.pad) {
     const k = smoothstep(spec.pad.r * 1.6, spec.pad.r, Math.hypot(x - spec.pad.x, z - spec.pad.z));
