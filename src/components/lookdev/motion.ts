@@ -32,7 +32,7 @@ export function useScene() {
 
 /** Three-step toon ramp. Nearest filtering gives the crisp cel bands. */
 export function makeToonRamp() {
-  const data = new Uint8Array([70, 70, 70, 255, 160, 160, 160, 255, 255, 255, 255, 255]);
+  const data = new Uint8Array([46, 46, 46, 255, 150, 150, 150, 255, 255, 255, 255, 255]);
   const tex = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
   tex.minFilter = THREE.NearestFilter;
   tex.magFilter = THREE.NearestFilter;
