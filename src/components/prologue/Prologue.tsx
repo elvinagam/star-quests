@@ -4,16 +4,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createFilm, type Film } from "./film";
 import { PrologueScene } from "./PrologueScene";
 import { Score, type Cue } from "./score";
+import { SCRIPT } from "./script";
 
 type V3 = [number, number, number];
 interface Shot { at: number; dur: number; from: [V3, V3]; to: [V3, V3]; ease?: string; cut?: boolean }
-interface Line { at: number; until: number; who?: string; text: string; chirp?: number }
+interface Line { id: string; at: number; until: number; who?: string; text: string; chirp?: number }
 
 export const WORLD_CARDS = [
-  { id: "space", name: "Space", weeks: "Weeks 1–3", problem: "The Observatory has gone blind. Help it see the stars again.", href: "/space" },
-  { id: "ocean", name: "Ocean", weeks: "Weeks 4–6", problem: "The reef has stopped glowing, and no one knows why." },
-  { id: "city", name: "Future City", weeks: "Weeks 7–9", problem: "The city's lights are out. Its systems have stopped talking." },
-  { id: "invent", name: "Innovation", weeks: "Weeks 10–12", problem: "The great workshop is silent. Its last invention was never finished." },
+  { id: "space", name: "Space", weeks: "Weeks 1–3", problem: "The Observatory has gone blind. Without it, no one can find the way home.", href: "/space" },
+  { id: "ocean", name: "Ocean", weeks: "Weeks 4–6", problem: "The reef that once lit up the sea is fading, and nobody knows why." },
+  { id: "city", name: "Future City", weeks: "Weeks 7–9", problem: "The city's lights are out. Its machines have stopped listening to each other." },
+  { id: "invent", name: "Innovation", weeks: "Weeks 10–12", problem: "The great workshop fell silent, its last invention left unfinished." },
 ] as const;
 
 const SHOTS: Shot[] = [
@@ -32,18 +33,7 @@ const SHOTS: Shot[] = [
   { at: 82, dur: 40, from: [[-1.0, 5.3, 23.2], [-45, 25, 0]], to: [[8, 7.5, 32], [-45, 22, 0]], ease: "sine.inOut" },
 ];
 
-const LINES: Line[] = [
-  { at: 0.8, until: 7.4, text: "Long ago, four worlds shared one light." },
-  { at: 8.6, until: 15.4, text: "Builders, explorers and dreamers kept them alive." },
-  { at: 16.6, until: 19.2, text: "Then the builders left…" },
-  { at: 19.4, until: 23.8, text: "…and one by one, the worlds forgot how to thrive." },
-  { at: 30.2, until: 34.2, who: "Robo", text: "Oh… you're here. You actually came.", chirp: 6 },
-  { at: 35.0, until: 40.6, who: "Robo", text: "I'm Robo. I've kept this last light burning — waiting for someone like you.", chirp: 8 },
-  { at: 41.6, until: 44.4, who: "Robo", text: "I can't rebuild our universe alone.", chirp: 5 },
-  { at: 44.6, until: 47.8, who: "Robo", text: "We need builders, scientists and artists. We need you.", chirp: 7 },
-  { at: 73.6, until: 77.0, who: "Robo", text: "Every world we restore lights the path to the next.", chirp: 6 },
-  { at: 77.2, until: 81.6, who: "Robo", text: "I'll be with you the whole way. Shall we begin with the stars?", chirp: 8 },
-];
+const LINES: Line[] = SCRIPT.map(l => ({ id: l.id, at: l.at, until: l.until, who: l.who === "robo" ? "Robo" : undefined, text: l.text, chirp: l.who === "robo" ? 6 : 0 }));
 const CUES: [number, Cue][] = [[0, "open"], [16, "fall"], [22.6, "silence"], [28.8, "robo"], [41, "need"], [48, "tour"], [72, "finale"], [82, "menu"]];
 const END = 82;
 
@@ -97,7 +87,7 @@ export default function Prologue() {
     t.to(L, { space: 0.32, duration: 3, ease: "sine.inOut" }, 77.5);
     t.call(() => { R.action = "ThumbsUp"; R.actionId++; }, [], 79.6);
     LINES.forEach(l => {
-      t.call(() => { setLine(l); if (l.chirp) score.chirp(l.chirp); }, [], l.at);
+      t.call(() => { setLine(l); const spoke = score.say(l.id); if (!spoke && l.chirp) score.chirp(l.chirp); }, [], l.at);
       t.call(() => setLine(cur => (cur === l ? null : cur)), [], l.until);
     });
     CUES.forEach(([at, c]) => t.call(() => score.cue(c), [], at));
@@ -105,6 +95,8 @@ export default function Prologue() {
     tl.current = t;
     return t;
   }, [film, score]);
+
+  useEffect(() => { SCRIPT.forEach(l => score.prefetchVoice(l.id, `/api/voice/${l.id}`)); }, [score]);
 
   useEffect(() => {
     const t = build();
@@ -147,7 +139,6 @@ export default function Prologue() {
     {card !== null && <div className="pq-card" key={"c" + card}>
       <small>{WORLD_CARDS[card].weeks}</small>
       <h2>{WORLD_CARDS[card].name}</h2>
-      <p>{WORLD_CARDS[card].problem}</p>
     </div>}
 
     {phase === "preroll" && <section className="pq-preroll">
@@ -157,7 +148,7 @@ export default function Prologue() {
       <button className="pq-begin" disabled={!load.done && load.p < 100} onClick={begin}>
         {load.done || load.p >= 100 ? "Begin the story" : `Preparing the worlds… ${Math.round(load.p)}%`}
       </button>
-      <p className="pq-hint">Best with sound on · about 80 seconds</p>
+      <p className="pq-hint">Turn your sound on · about 80 seconds</p>
     </section>}
 
     {phase === "menu" && <section className="pq-menu">

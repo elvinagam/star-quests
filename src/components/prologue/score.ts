@@ -38,6 +38,44 @@ export class Score {
   private pulseOn = false;
   private padOn = true;
   ready = false;
+  private voiceOut: ToneNS.Gain | null = null;
+  private voiceBufs = new Map<string, AudioBuffer>();
+  private voiceBytes = new Map<string, Promise<ArrayBuffer | null>>();
+  private speaking: AudioBufferSourceNode | null = null;
+
+  /** Start downloading a voice line now (before audio is unlocked); it is decoded on demand. */
+  prefetchVoice(id: string, url: string) {
+    if (this.voiceBytes.has(id)) return;
+    this.voiceBytes.set(id, fetch(url).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+  }
+
+  private async decodeVoices() {
+    if (!this.T) return;
+    const ctx = this.T.getContext().rawContext as AudioContext;
+    await Promise.all([...this.voiceBytes.entries()].map(async ([id, p]) => {
+      const bytes = await p;
+      if (!bytes || this.voiceBufs.has(id)) return;
+      try { this.voiceBufs.set(id, await ctx.decodeAudioData(bytes.slice(0))); } catch { /* unplayable — captions still show */ }
+    }));
+  }
+
+  /** Speak a line if its audio is ready. Ducks the music underneath. Returns false if not available. */
+  say(id: string) {
+    if (!this.ready || !this.T || !this.voiceOut) return false;
+    const buf = this.voiceBufs.get(id);
+    if (!buf) { void this.decodeVoices(); return false; }
+    const ctx = this.T.getContext().rawContext as AudioContext;
+    try { this.speaking?.stop(); } catch { /* already stopped */ }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect((this.voiceOut.input as unknown as AudioNode));
+    src.start();
+    this.speaking = src;
+    this.master.volume.cancelScheduledValues(this.T.now());
+    this.master.volume.rampTo(-12, 0.35);
+    this.master.volume.rampTo(-5, 1.2, this.T.now() + buf.duration);
+    return true;
+  }
 
   async start() {
     if (this.ready) return;
@@ -77,6 +115,10 @@ export class Score {
     this.noise = new T.Noise("pink").connect(this.noiseFilter).start();
     this.noise.volume.value = -14;
     this.nodes.push(limiter, this.master, reverb, delay, this.padFilter, chorus, this.pad, this.sub, this.bell, arpFilter, this.arp, this.pulse, this.voice, this.noiseEnv, this.noiseFilter, this.noise);
+
+    this.voiceOut = new T.Gain(1.15).connect(limiter);
+    this.nodes.push(this.voiceOut);
+    void this.decodeVoices();
 
     const transport = T.getTransport();
     transport.bpm.value = 76;
@@ -143,7 +185,10 @@ export class Score {
     this.noiseEnv.triggerAttackRelease(0.5);
   }
 
-  setMuted(m: boolean) { if (this.master) this.master.mute = m; }
+  setMuted(m: boolean) {
+    if (this.master) this.master.mute = m;
+    if (this.voiceOut) this.voiceOut.gain.value = m ? 0 : 1.15;
+  }
 
   dispose() {
     if (!this.T) return;
