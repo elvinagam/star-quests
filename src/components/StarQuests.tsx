@@ -1,10 +1,11 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Float, Stars, Sparkles, OrbitControls } from "@react-three/drei";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Float, Stars, Sparkles } from "@react-three/drei";
+import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import * as THREE from "three";
-import { ArrowLeft, ArrowRight, Compass, Globe2, RotateCcw, SkipForward, Sparkles as SparkleIcon, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe2, RotateCcw, SkipForward, Sparkles as SparkleIcon, Volume2, VolumeX, X } from "lucide-react";
 
 type WorldId = "space" | "ocean" | "city" | "invent";
 type Language = "en" | "az";
@@ -88,7 +89,7 @@ function Universe({selected,onSelect,intro}: {selected:WorldId|null;onSelect:(id
     <mesh position={[0,0,-7]} rotation={[.3,0,.08]}><torusGeometry args={[7.35,.008,3,140]}/><meshBasicMaterial color="#8679cf" transparent opacity={.28}/></mesh>
   </>;
 }
-class CanvasErrorBoundary extends (require("react").Component as typeof import("react").Component)<{children:React.ReactNode;fallback:React.ReactNode},{failed:boolean}> {
+class CanvasErrorBoundary extends Component<{children:ReactNode;fallback:ReactNode},{failed:boolean}> {
   state={failed:false};
   static getDerivedStateFromError(){return {failed:true};}
   render(){return this.state.failed?this.props.fallback:this.props.children;}
@@ -141,7 +142,7 @@ export default function StarQuests(){
         <p>{label("Each world holds a new adventure. Every discovery reveals more of your potential.","Hər dünyada yeni macəra var. Hər kəşf potensialını üzə çıxarır.",language)}</p>
       </section>:null}
       <div className="world-nav" aria-label={label("Choose a quest world","Missiya dünyasını seç",language)}>
-        {worlds.map((item,index)=><button className={"world-card "+(selected===item.id?"active":"")} style={{"--accent":item.color} as React.CSSProperties} key={item.id} onClick={()=>setSelected(item.id)}>
+        {worlds.map((item,index)=><button className={"world-card "+(selected===item.id?"active":"")} style={{"--accent":item.color} as CSSProperties} key={item.id} onClick={()=>setSelected(item.id)}>
           <span className="world-symbol">{item.icon}</span>
           <span className="world-copy"><span className="world-index">{label("WORLD","DÜNYA",language)} 0{index+1} <span>·</span> {label("WEEKS","HƏFTƏ",language)} {item.weeks}</span><strong>{language==="az"?item.az:item.name}</strong><small>{language==="az"?item.descAz:item.desc}</small></span>
           <ArrowRight className="world-arrow" size={17}/>
