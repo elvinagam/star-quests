@@ -73,6 +73,42 @@ function Connection({from,to,week,previewWeek,color,reducedMotion}:{
   </group>;
 }
 
+/**
+ * The film's star-map response is a signal, not a completed pathway.
+ * It lasts for the final handoff and must never imply mentor-verified progress.
+ */
+function CinematicSignal({visible,reducedMotion}:{visible:boolean;reducedMotion:boolean}){
+ const node=useRef<THREE.Group>(null);
+ const halo=useRef<THREE.Mesh>(null);
+ const pts=useMemo(()=>{
+  const points=[
+   new THREE.Vector3(.05,-.13,-1.6),
+   new THREE.Vector3(-1.5,.55,-1.15),
+   new THREE.Vector3(-3,1.2,-1.4),
+   new THREE.Vector3(-4.35,1.45,-1.95)
+  ];
+  const curve=new THREE.CatmullRomCurve3(points);
+  return Array.from({length:25},(_,i)=>curve.getPoint(i/24));
+ },[]);
+ useFrame(({clock})=>{
+  if(!node.current)return;
+  node.current.visible=visible;
+  if(!visible)return;
+  if(halo.current&&!reducedMotion)halo.current.rotation.z=clock.elapsedTime*.12;
+ });
+ return <group ref={node} visible={visible}>
+  <mesh ref={halo} position={[0,-.13,-1.6]} rotation={[0,0,.5]}>
+   <torusGeometry args={[.39,.025,8,60]}/>
+   <meshBasicMaterial color="#eed3ae" transparent opacity={.7} depthWrite={false}/>
+  </mesh>
+  {pts.map((point,i)=><mesh key={i} position={point.toArray()} scale={1-(i/25)*.45}>
+   <sphereGeometry args={[.047,8,8]}/>
+   <meshBasicMaterial color="#f5d9a4" transparent opacity={i%3===0?.86:.4} depthWrite={false}/>
+  </mesh>)}
+  <pointLight position={[0,-.13,-1.5]} color="#e8c893" intensity={3.5} distance={3.2}/>
+ </group>;
+}
+
 function GrowthWorld({id,previewWeek,selected,onSelect,reducedMotion}:{
   id:WorldId;previewWeek:number;selected:boolean;onSelect:(id:WorldId)=>void;reducedMotion:boolean;
 }){
@@ -172,6 +208,7 @@ export default function UniverseNetwork({selected,onSelect,intro,previewWeek,red
     <pointLight position={[0,0,3]} intensity={12} distance={23} color="#98b5e9"/>
     <Stars radius={70} depth={80} count={4800} factor={4} saturation={.35} fade speed={reducedMotion?0:.28}/>
     <Sparkles count={95} scale={[19,13,9]} size={1.8} speed={reducedMotion?0:.2} color="#cbc4ff" opacity={.55}/>
+    <CinematicSignal visible={intro&&cinematicStep>=5} reducedMotion={reducedMotion}/>
     {routes.map(r=><Connection key={r.from} {...r} previewWeek={previewWeek} reducedMotion={reducedMotion}/>)}
     {worlds.map(w=><GrowthWorld key={w.id} id={w.id} previewWeek={previewWeek} selected={selected===w.id} onSelect={onSelect} reducedMotion={reducedMotion}/>)}
     <BuilderHub enabled={previewWeek===12} reducedMotion={reducedMotion}/>
