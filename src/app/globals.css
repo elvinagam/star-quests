@@ -132,3 +132,22 @@
 @media(max-width:760px){.cinema-studio{font-size:9px;letter-spacing:.17em}.cinema-controls{top:23px;left:20px;right:20px}.cinema-control-actions{gap:4px}.cinema-control-actions button{font-size:10px;padding:7px 10px}.cinema-text-rail{left:25px;right:25px;max-width:calc(100% - 50px);bottom:21vh}.cinema-text-rail h1{font-size:clamp(40px,9.7vw,66px)}.cinema-subtitle{font-size:14px;line-height:1.65;max-width:480px}.cinema-bottom-ui{bottom:5.4vh;left:25px;right:25px;max-width:calc(100% - 50px)}.cinema-subtitles-note{display:none}.cinema-decision{gap:9px}.cinema-begin,.cinema-secondary{font-size:11px;padding:12px 13px}}
 @media(max-height:650px){.cinema-text-rail{bottom:22vh}.cinema-text-rail h1{font-size:clamp(30px,5.7vw,65px)}.cinema-subtitle{margin-top:12px;font-size:13px;line-height:1.5}.cinema-bottom-ui{bottom:6vh;gap:6px}.cinema-decision{margin-top:13px}}
 @media(prefers-reduced-motion:reduce){.cinema-text-rail{animation:none}.cinema-progress button span{transition:none}.cinema-begin:hover{transform:none}}
+
+/* Discovery Journal: an actual authored reflection, not a progress/debug timeline */
+.journal-backdrop{position:fixed;inset:0;z-index:42;display:flex;justify-content:center;align-items:center;padding:22px;background:#020911db;backdrop-filter:blur(17px)}
+.journal-dialog{width:min(550px,100%);max-height:min(90vh,740px);overflow-y:auto;background:linear-gradient(155deg,#192d3e,#0c1826 75%);border:1px solid #809da975;padding:clamp(26px,5vw,49px);box-shadow:0 40px 110px #000c;border-radius:4px}
+.journal-eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;color:#f1d1a1}
+.journal-dialog h2{font:500 clamp(32px,5vw,50px)/1.12 'Outfit',sans-serif;letter-spacing:-.04em;margin:23px 0 15px;color:#f7f2e9}
+.journal-dialog>p{color:#b8c9d5;font-size:14px;line-height:1.8;max-width:410px}
+.journal-choices{display:grid;gap:9px;margin:29px 0 20px}
+.journal-choices button{display:flex;align-items:center;gap:15px;text-align:left;background:#1b3143;color:#ecf2f5;border:1px solid #65869855;border-radius:3px;padding:16px 18px;font-size:13px;line-height:1.5;transition:background .2s,border-color .2s}
+.journal-choices button:hover{background:#29465a;border-color:#dfcba9}
+.journal-choices button span{color:#c5aa82;font:700 11px 'Outfit',sans-serif;letter-spacing:.14em}
+.journal-choices button svg{margin-left:auto;flex-shrink:0;color:#dfcba9}
+.journal-later{color:#aabac5;border:0;background:transparent;padding:8px 0;text-decoration:underline;text-underline-offset:5px;font-size:12px}
+.story-reveal{position:absolute;z-index:10;bottom:158px;left:clamp(20px,6vw,95px);max-width:475px;border-left:2px solid #dbbf90;background:linear-gradient(100deg,#122436ed,#0b1c2eb0);backdrop-filter:blur(13px);padding:23px 28px;box-shadow:0 16px 38px #0007}
+.story-reveal-kicker{font:800 10px 'Outfit',sans-serif;letter-spacing:.18em;color:#f3d6a4}
+.story-reveal p{font:400 15px/1.7 'DM Sans',sans-serif;color:#e3ebec;margin:13px 0 19px}
+.story-reveal button,.journal-next{display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid #e8d4ae;background:transparent;color:#e8d4ae;font-size:12px;font-weight:800;padding:5px 0 9px}
+.journal-next{margin-top:18px}
+@media(max-width:600px){.story-reveal{left:18px;right:18px;max-width:none;bottom:150px;padding:17px}.story-reveal p{font-size:13px}.journal-dialog{padding:26px 22px}.journal-choices button{font-size:12px}}
