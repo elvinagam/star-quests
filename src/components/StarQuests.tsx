@@ -3,7 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { Component, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Globe2, RotateCcw, SkipForward, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe2, RotateCcw, SkipForward, X } from "lucide-react";
 import UniverseNetwork from "./UniverseNetwork";
 import CinematicIntro from "./CinematicIntro";
 
@@ -98,7 +98,7 @@ export default function StarQuests(){
       </div>
     </header>
     }
-    {intro?<CinematicIntro language={language} step={cinematicStep} setStep={setCinematicStep} reducedMotion={reducedMotion} sound={sound} onToggleSound={toggleSound} onFinish={finishIntro} onEnterSpace={()=>{finishIntro();window.location.assign("/space")}}/>:<>
+    {intro?<CinematicIntro language={language} step={cinematicStep} setStep={setCinematicStep} reducedMotion={reducedMotion} sound={sound} onToggleSound={toggleSound} onToggleLanguage={()=>setLanguage(v=>v==="en"?"az":"en")} onFinish={finishIntro} onEnterSpace={()=>{finishIntro();window.location.assign("/space")}}/>:<>
       {!world?<section className="map-heading">
         <p className="eyebrow">✦ {label("WELCOME, EXPLORER","XOŞ GƏLDİN, KƏŞFİYYATÇI",language)}</p>
         <h1>{label("Explore the","Dünyaları",language)} <em>{label("universe.","kəşf et.",language)}</em></h1>
