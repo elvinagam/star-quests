@@ -117,6 +117,9 @@ export default function StarQuests(){
           <span className="quest-kicker">{world.icon} {label("WORLD","DÜNYA",language)} 0{worlds.indexOf(world)+1} <span>·</span> {label("WEEKS","HƏFTƏ",language)} {world.weeks}</span>
           <h2>{language==="az"?world.az:world.name}</h2>
           <p className="quest-description">{language==="az"?world.descAz:world.desc}</p>
+          {world.id==="space"&&<a className="entry-quest-link" href="/space">
+            {label("Enter the Space Explorers world","Kosmos Kəşfiyyatçıları dünyasına daxil ol",language)} <ArrowRight size={17}/>
+          </a>}
           <div className="world-stage"><span>{label("WORLD AWAKENING","DÜNYANIN OYANIŞI",language)}</span><strong>{Math.max(0,Math.min(3,previewWeek-({space:0,ocean:3,city:6,invent:9}[world.id])))}/3</strong></div>
           <div className="stage-meter"><span style={{width:(Math.max(0,Math.min(3,previewWeek-({space:0,ocean:3,city:6,invent:9}[world.id])))/3*100)+"%",background:world.color}}/></div>
           <div className="mission-header"><span>{label("THREE DISCOVERIES","ÜÇ KƏŞF",language)}</span><span>{label("STORY OUTLINE","HEKAYƏ PLANI",language)}</span></div>
