@@ -5,7 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import * as THREE from "three";
-import SpaceWorld from "./worlds/SpaceWorld";
+import LunarBaseWorld from "./worlds/LunarBaseWorld";
 
 export type StationId = "overview" | "observatory" | "gravity" | "rover";
 const viewpoints:Record<StationId,{camera:[number,number,number];target:[number,number,number]}> = {
@@ -69,7 +69,7 @@ export function ExpeditionScene({station,onChoose,awakened,reducedMotion,quality
     <Stars radius={55} depth={70} count={4400} factor={3.8} fade saturation={.35} speed={reducedMotion?0:.12}/>
     <Sparkles count={70} scale={[16,11,15]} size={1.1} color="#b0d1ed" speed={reducedMotion?0:.16} opacity={.45}/>
     <Suspense fallback={null}>
-      <SpaceWorld stage={awakened} reducedMotion={reducedMotion}/>
+      <LunarBaseWorld stage={awakened} reducedMotion={reducedMotion}/>
       <Hotspot id="observatory" position={[-.55,1.18,-.22]} active={station==="observatory"} onChoose={onChoose} label="Observatory" reducedMotion={reducedMotion}/>
       <Hotspot id="gravity" position={[.93,.52,-.67]} active={station==="gravity"} onChoose={onChoose} label="Gravity Lab" reducedMotion={reducedMotion}/>
       <Hotspot id="rover" position={[1.14,.32,.67]} active={station==="rover"} onChoose={onChoose} label="Rover Bay" reducedMotion={reducedMotion}/>
