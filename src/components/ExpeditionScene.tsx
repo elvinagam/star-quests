@@ -53,12 +53,12 @@ function Hotspot({id,position,active,onChoose,label,reducedMotion}:{
    </Html>
  </group>;
 }
-export function ExpeditionScene({station,onChoose,awakened,reducedMotion}:{
- station:StationId;onChoose:(s:StationId)=>void;awakened:number;reducedMotion:boolean;
+export function ExpeditionScene({station,onChoose,awakened,reducedMotion,quality}:{
+ station:StationId;onChoose:(s:StationId)=>void;awakened:number;reducedMotion:boolean;quality:"high"|"low";
 }){
- return <Canvas shadows camera={{position:[5.9,4.2,6.3],fov:42,near:.1,far:120}}
-  dpr={[1,1.65]} gl={{antialias:true,powerPreference:"high-performance"}}
-  onCreated={({gl})=>{gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.12;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;}}>
+ return <Canvas shadows={quality==="high"} camera={{position:[5.9,4.2,6.3],fov:42,near:.1,far:120}}
+  dpr={[1,quality==="high"?1.65:1]} gl={{antialias:true,powerPreference:"high-performance"}}
+  onCreated={({gl})=>{gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.12;gl.shadowMap.enabled=quality==="high";gl.shadowMap.type=THREE.PCFSoftShadowMap;}}>
     <color attach="background" args={["#070e1b"]}/>
     <fog attach="fog" args={["#070e1b",12,32]}/>
     <ambientLight intensity={.66} color="#c1d8f0"/>
@@ -78,7 +78,6 @@ export function ExpeditionScene({station,onChoose,awakened,reducedMotion}:{
   </Canvas>;
 }
 
-export class SceneBoundary extends ReactBoundary<{children:ReactNode;fallback:ReactNode}> {}
 // Keep the WebGL failure isolated from the other learning UI.
 import { Component } from "react";
 class ReactBoundary<P extends {children:ReactNode;fallback:ReactNode}> extends Component<P,{failed:boolean}>{
@@ -86,3 +85,4 @@ class ReactBoundary<P extends {children:ReactNode;fallback:ReactNode}> extends C
  static getDerivedStateFromError(){return {failed:true};}
  render(){return this.state.failed?this.props.fallback:this.props.children;}
 }
+export class SceneBoundary extends ReactBoundary<{children:ReactNode;fallback:ReactNode}> {}
