@@ -95,7 +95,7 @@ export default function StarQuests(){
           <div><span className="preview-kicker">✧ {label("STORY PREVIEW · NOT SAVED","HEKAYƏ SINAĞI · YADDA SAXLANMIR",language)}</span><strong>{previewWeek===0?label("Four worlds, waiting to awaken","Dörd dünya oyanmağı gözləyir",language):previewWeek===12?label("The Discovery Network is complete","Kəşf şəbəkəsi tamamlandı",language):label("Watch the universe grow","Kainatın necə böyüdüyünü izlə",language)}</strong></div>
           <span className="week-count">{label("WEEK","HƏFTƏ",language)} <b>{String(previewWeek).padStart(2,"0")}</b> / 12</span>
         </div>
-        <input className="preview-range" type="range" min="0" max="12" step="1" value={previewWeek} onChange={e=>setPreviewWeek(Number(e.target.value))} aria-label={label("Preview weeks 0 through 12","0-dan 12-yə qədər həftələri sına")}/>
+        <input className="preview-range" type="range" min="0" max="12" step="1" value={previewWeek} onChange={e=>setPreviewWeek(Number(e.target.value))} aria-label={label("Preview weeks 0 through 12","0-dan 12-yə qədər həftələri sına",language)}/>
         <div className="preview-milestones">
           {[{v:0,en:"Start",az:"Başlanğıc"},{v:3,en:"Sky",az:"Səma"},{v:6,en:"Flow",az:"Axın"},{v:9,en:"Pulse",az:"Nəbz"},{v:12,en:"Creation",az:"Yaradılış"}].map(m=><button key={m.v} className={previewWeek>=m.v?"passed":""} onClick={()=>setPreviewWeek(m.v)}><span className="milestone-dot"/><span>{language==="az"?m.az:m.en}</span></button>)}
         </div>
