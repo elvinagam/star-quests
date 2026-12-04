@@ -120,19 +120,17 @@ export default function StarQuests(){
           {world.id==="space"&&<a className="entry-quest-link" href="/space">
             {label("Enter the Space Explorers world","Kosmos Kəşfiyyatçıları dünyasına daxil ol",language)} <ArrowRight size={17}/>
           </a>}
-          <div className="world-stage"><span>{label("WORLD AWAKENING","DÜNYANIN OYANIŞI",language)}</span><strong>{Math.max(0,Math.min(3,previewWeek-({space:0,ocean:3,city:6,invent:9}[world.id])))}/3</strong></div>
-          <div className="stage-meter"><span style={{width:(Math.max(0,Math.min(3,previewWeek-({space:0,ocean:3,city:6,invent:9}[world.id])))/3*100)+"%",background:world.color}}/></div>
           <div className="mission-header"><span>{label("THREE DISCOVERIES","ÜÇ KƏŞF",language)}</span><span>{label("STORY OUTLINE","HEKAYƏ PLANI",language)}</span></div>
           <div className="mission-list">{worldMissions[world.id].map((mission,i)=>{
             const missionWeek=({space:0,ocean:3,city:6,invent:9}[world.id])+i+1;
             return <div className="mission" key={missionWeek}>
               <span className="mission-num">{String(missionWeek).padStart(2,"0")}</span>
               <div><strong>{language==="az"?mission.az:mission.en}</strong><p>{language==="az"?mission.detailAz:mission.detail}</p>
-                <small>{previewWeek>=missionWeek?label("WORLD TRANSFORMED · PREVIEW","DÜNYA DƏYİŞDİ · SINAQ",language):label("FUTURE QUEST · PLANNED","GƏLƏCƏK MİSSİYA · PLAN",language)}</small>
+                <small>{label("DISCOVERY QUEST","KƏŞF MISSİYASI",language)}</small>
               </div>
             </div>;
           })}</div>
-          <p className="panel-note">{label("This is a visual story preview. Actual student completion is not being tracked yet.","Bu, hekayənin vizual sınağıdır. Şagirdlərin real irəliləyişi hələ qeydə alınmır.",language)}</p>
+
         </aside>
       </div>}
     </>}
