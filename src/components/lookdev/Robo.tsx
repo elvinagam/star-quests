@@ -11,7 +11,7 @@ import { onTop } from "./Island";
  * Personality comes from motion, not polygons: hover bob, follow-your-cursor gaze, blinks,
  * a curious head tilt, and a wave. Speech is captioned (no audio required).
  */
-export const ROBO_POS = onTop(1.35, 1.45, 0.95);
+export const ROBO_POS = onTop(1.85, 0.1, 0.95);
 const ROBO_SCALE = 1.45;
 
 export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void }) {
@@ -62,7 +62,7 @@ export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void
     if (jet.current) jet.current.scale.y = 0.85 + Math.sin(t * 24) * 0.12 * still;
   });
 
-  return <group ref={root} position={ROBO_POS} rotation={[0, 0.55, 0]} scale={ROBO_SCALE}
+  return <group ref={root} position={ROBO_POS} rotation={[0, 0.25, 0]} scale={ROBO_SCALE}
     onClick={e => { e.stopPropagation(); onPoke(); }}
     onPointerOver={() => { document.body.style.cursor = "pointer"; }}
     onPointerOut={() => { document.body.style.cursor = ""; }}>
@@ -78,7 +78,7 @@ export function Robo({ line, onPoke }: { line: string | null; onPoke: () => void
     </group>
     {/* thruster */}
     <mesh ref={jet} material={mats.jet} position={[0, -0.36, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.07, 0.22, 16, 1, true]} /></mesh>
-    <pointLight position={[0, -0.4, 0]} color={art.robo.eyes} intensity={1.2} distance={1.2} />
+    <pointLight position={[0, -0.4, 0]} color={art.robo.eyes} intensity={0.45} distance={0.9} />
     {/* head */}
     <group ref={head} position={[0, 0.36, 0]}>
       <RoundedBox args={[0.46, 0.34, 0.36]} radius={0.12} smoothness={4} material={mats.shell} castShadow />

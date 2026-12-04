@@ -25,7 +25,7 @@ const HERO = { pos: new THREE.Vector3(8.4, 3.3, 9.3), target: new THREE.Vector3(
 const SHOTS: Record<"hero" | "observatory" | "robo" | "path", { pos: THREE.Vector3; target: THREE.Vector3 }> = {
   hero: HERO,
   observatory: { pos: new THREE.Vector3(2.6, 2.1, 3.9), target: new THREE.Vector3(OBSERVATORY_POS[0], OBSERVATORY_POS[1] + 1.1, OBSERVATORY_POS[2]) },
-  robo: { pos: new THREE.Vector3(2.6, 1.35, 2.9), target: new THREE.Vector3(ROBO_POS[0], ROBO_POS[1] + 0.15, ROBO_POS[2]) },
+  robo: { pos: new THREE.Vector3(4.4, 1.6, 2.6), target: new THREE.Vector3(ROBO_POS[0], ROBO_POS[1] + 0.15, ROBO_POS[2]) },
   path: { pos: new THREE.Vector3(1.2, 2.6, 6.4), target: new THREE.Vector3(7.5, 0.3, -3) },
 };
 
