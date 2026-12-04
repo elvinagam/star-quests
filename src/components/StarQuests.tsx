@@ -47,6 +47,8 @@ export default function StarQuests(){
   const [language,setLanguage]=useState<Language>("en");
   const [intro,setIntro]=useState(true);
   const [selected,setSelected]=useState<WorldId|null>(null);
+  const [exploreView,setExploreView]=useState(false);
+  const [station,setStation]=useState<"observatory"|"landing"|"rover">("observatory");
   const previewWeek=0;
   const [sound,setSound]=useState(false);
   const [hasWebGL,setHasWebGL]=useState(true);
@@ -63,13 +65,13 @@ export default function StarQuests(){
     <div className="scene" aria-hidden="true">
       {hasWebGL?<CanvasErrorBoundary fallback={<div className="scene-fallback"/>}>
         <Canvas shadows camera={{position:[0,0,24],fov:52,near:.1,far:150}} dpr={[1,1.65]} gl={{antialias:true,powerPreference:"high-performance"}} fallback={<div className="scene-fallback"/>}>
-          <Suspense fallback={null}><UniverseNetwork selected={selected} intro={intro} previewWeek={previewWeek} reducedMotion={reducedMotion} onSelect={id=>{setIntro(false);setSelected(id)}}/></Suspense>
+          <Suspense fallback={null}><UniverseNetwork selected={selected} intro={intro} previewWeek={previewWeek} reducedMotion={reducedMotion} exploreView={exploreView} station={station} onSelect={id=>{setIntro(false);setSelected(id);setExploreView(false)}}/></Suspense>
         </Canvas>
       </CanvasErrorBoundary>:<div className="scene-fallback"/>}
     </div>
     <div className="vignette" aria-hidden="true"/>
     <header className="topbar">
-      <a className="brand" href="/" aria-label="Star Quests home" onClick={e=>{e.preventDefault();setIntro(true);setSelected(null)}}>
+      <a className="brand" href="/" aria-label="Star Quests home" onClick={e=>{e.preventDefault();setIntro(true);setSelected(null);setExploreView(false)}}>
         <span className="brand-mark">✦</span><span><strong>ULDUZ</strong><small>DISCOVERY LAB</small></span>
       </a>
       <div className="top-actions">
@@ -90,14 +92,26 @@ export default function StarQuests(){
         <h1>{label("Explore the","Dünyaları",language)} <em>{label("universe.","kəşf et.",language)}</em></h1>
         <p>{label("Four worlds are waiting to grow. Explore, create, and watch new pathways connect them.","Dörd dünya sənin kəşflərinlə canlanır. Yeni yolların necə yarandığını izlə.",language)}</p>
       </section>:null}
-      <div className="world-nav" aria-label={label("Choose a quest world","Missiya dünyasını seç",language)}>
-        {worlds.map((item,index)=><button className={"world-card "+(selected===item.id?"active":"")} style={{"--accent":item.color} as CSSProperties} key={item.id} onClick={()=>setSelected(item.id)}>
+      {!exploreView&&<div className="world-nav" aria-label={label("Choose a quest world","Missiya dünyasını seç",language)}>
+        {worlds.map((item,index)=><button className={"world-card "+(selected===item.id?"active":"")} style={{"--accent":item.color} as CSSProperties} key={item.id} onClick={()=>{setSelected(item.id);setExploreView(false)}}>
           <span className="world-symbol">{item.icon}</span>
           <span className="world-copy"><span className="world-index">{label("WORLD","DÜNYA",language)} 0{index+1} <span>·</span> {label("WEEKS","HƏFTƏ",language)} {item.weeks}</span><strong>{language==="az"?item.az:item.name}</strong><small>{language==="az"?item.descAz:item.desc}</small></span>
           <ArrowRight className="world-arrow" size={17}/>
         </button>)}
-      </div>
-      {world&&<div className="detail-scrim" onClick={()=>setSelected(null)}>
+      </div>}
+      {world?.id==="space"&&<section className="explore-toolbar" aria-label={label("Space exploration","Kosmos kəşfi",language)}>
+        <button className="explore-mode-button" onClick={()=>{setExploreView(v=>!v);setStation("observatory")}}>
+          {exploreView?label("← Universe view","← Kainata qayıt",language):label("Explore Space Station","Kosmos stansiyasını kəşf et",language)}
+        </button>
+        {exploreView&&<div className="station-buttons">
+          {([
+            {id:"observatory",en:"Observatory",az:"Rəsədxana"},
+            {id:"landing",en:"Landing pad",az:"Eniş meydançası"},
+            {id:"rover",en:"Rover",az:"Rover"}
+          ] as const).map(s=><button key={s.id} className={station===s.id?"selected":""} onClick={()=>setStation(s.id)}>{language==="az"?s.az:s.en}</button>)}
+        </div>}
+      </section>}
+      {world&&!exploreView&&<div className="detail-scrim" onClick={()=>{setSelected(null);setExploreView(false)}}>
         <aside className="quest-panel" onClick={e=>e.stopPropagation()} aria-label={language==="az"?world.az:world.name}>
           <div className="panel-top"><button className="back" onClick={()=>setSelected(null)}><ArrowLeft size={16}/>{label("All worlds","Bütün dünyalar",language)}</button><button className="close" onClick={()=>setSelected(null)} aria-label="Close"><X size={19}/></button></div>
           <span className="quest-kicker">{world.icon} {label("WORLD","DÜNYA",language)} 0{worlds.indexOf(world)+1} <span>·</span> {label("WEEKS","HƏFTƏ",language)} {world.weeks}</span>
