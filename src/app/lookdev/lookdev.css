@@ -26,3 +26,4 @@
 .ld-bubble{animation-name:ldPop}@keyframes ldPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @media(max-width:700px){.ld-top{flex-direction:column;align-items:flex-start}.ld-card{top:150px;max-width:260px}.ld-card h1{font-size:34px}.ld-card p:last-child{font-size:12px}.ld-actions{bottom:46px}.ld-actions button{padding:9px 13px;font-size:12px}.ld-caption{bottom:150px;font-size:14px}.ld-foot span:first-child{display:none}}
 @media(prefers-reduced-motion:reduce){.ld-caption,.ld-bubble{animation:none}}
+.ld-card,.ld-actions,.ld-top{transition:opacity .8s ease}.ld-filming .ld-card,.ld-filming .ld-actions,.ld-filming .ld-top{opacity:0;pointer-events:none}

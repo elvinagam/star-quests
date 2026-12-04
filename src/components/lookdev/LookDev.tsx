@@ -25,6 +25,7 @@ export default function LookDev() {
   const [roboLine, setRoboLine] = useState<string | null>(null);
   const [awake, setAwake] = useState(false);
   const [uiHidden, setUiHidden] = useState(false);
+  const [filming, setFilming] = useState(false);
   const motion = useMemo(() => createMotion(), []);
   const director = useRef<Director | null>(null);
   const statsEl = useRef<HTMLSpanElement>(null);
@@ -48,15 +49,16 @@ export default function LookDev() {
   }, []);
 
   const playArrival = useCallback(() => {
-    setCaption(null); setRoboLine(null);
+    setCaption(null); setRoboLine(null); setFilming(true);
     const tl = director.current?.arrival(i => {
       setCaption(BEATS[i]);
       if (i === 3) {
+        setFilming(false);
         gsap.to(motion, { wave: 1, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", onComplete: () => { motion.wave = 0; } });
         timers.current.push(window.setTimeout(() => setCaption(null), 5200));
       }
     });
-    if (!tl) setCaption(BEATS[3]);
+    if (!tl) { setCaption(BEATS[3]); setFilming(false); }
   }, [motion]);
 
   const wake = useCallback(() => {
@@ -87,7 +89,7 @@ export default function LookDev() {
     if (statsEl.current) statsEl.current.textContent = `${s.fps} fps · ${s.calls} draws · ${(s.tris / 1000).toFixed(0)}k tris`;
   }, []);
 
-  return <main className={"ld ld-" + styleId}>
+  return <main className={"ld ld-" + styleId + (filming ? " ld-filming" : "")}>
     <div className="ld-canvas">
       <LookDevScene art={art} high={high} motion={motion} director={director} reducedMotion={reducedMotion}
         roboLine={roboLine} onRoboPoke={pokeRobo} onStats={onStats} />
