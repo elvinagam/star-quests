@@ -59,6 +59,11 @@ export default function CinematicIntro({
    {beat.speaker&&<div className="cinema-robo"><span className="cinema-robo-eye" aria-hidden="true">◉</span> ROBO <span className="cinema-robo-status">{t("SIGNAL FOUND","SİQNAL TAPILDI")}</span></div>}
    <h1>{beat.title[language]}</h1>
    <p className="cinema-subtitle">{beat.description[language]}</p>
+   {step===4&&<button className="cinema-star-chart" onClick={()=>{setPlaying(false);setStep(5)}}>
+      <span className="cinema-star-chart-orbit" aria-hidden="true">✧</span>
+      <span><strong>{t("Touch the old star map","Köhnə ulduz xəritəsinə toxun")}</strong><small>{t("A faint path is answering you","Zəif işıq yolu sənə cavab verir")}</small></span>
+      <ArrowRight size={18}/>
+   </button>}
    {last&&<div className="cinema-decision">
       <button className="cinema-begin" onClick={onEnterSpace}>{t("Follow the first signal","İlk siqnalı izlə")} <ArrowRight size={18}/></button>
       <button className="cinema-secondary" onClick={onFinish}>{t("Explore all four worlds","Dörd dünyanı kəşf et")} <ChevronRight size={16}/></button>
