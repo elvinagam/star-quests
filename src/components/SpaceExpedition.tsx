@@ -14,12 +14,12 @@ const learning:Record<Mission,{num:string;en:string;az:string;intro:string;intro
 };
 
 const spaceObjects=[
- {name:"Mars",kind:"planet",fact:"Mars orbits a star and does not produce its own light.",factAz:"Mars ulduzun ətrafında dövr edir və öz işığını yaratmır."},
- {name:"The Sun",kind:"star",fact:"The Sun produces its own light and energy.",factAz:"Günəş öz işığını və enerjisini yaradan ulduzdur."},
- {name:"Halley's Comet",kind:"comet",fact:"A comet is mostly ice and dust; it can develop a tail near the Sun.",factAz:"Komet əsasən buz və tozdan ibarətdir; Günəşə yaxınlaşdıqda quyruğu görünə bilər."},
- {name:"Earth",kind:"planet",fact:"Earth is a planet that orbits the Sun.",factAz:"Yer Günəşin ətrafında dövr edən planetdir."},
- {name:"Sirius",kind:"star",fact:"Sirius is a star that shines with its own light.",factAz:"Sirius öz işığı ilə parlayan ulduzdur."},
- {name:"Comet Encke",kind:"comet",fact:"Comet Encke is a comet, not a planet, even though it orbits the Sun.",factAz:"Enke kometi Günəşin ətrafında dövr etsə də, planet deyil, kometdir."}
+ {name:"Mars",kind:"planet",clue:"A rocky world travels around the Sun and reflects its light.",clueAz:"Qayalı bir dünya Günəş ətrafında fırlanır və onun işığını əks etdirir.",roboGuess:"star" as Kind,fact:"Mars orbits a star and does not produce its own light.",factAz:"Mars ulduzun ətrafında dövr edir və öz işığını yaratmır."},
+ {name:"The Sun",kind:"star",clue:"This enormous object produces its own light and heat.",clueAz:"Bu nəhəng cisim öz işığını və istiliyini yaradır.",roboGuess:"star" as Kind,fact:"The Sun produces its own light and energy.",factAz:"Günəş öz işığını və enerjisini yaradan ulduzdur."},
+ {name:"Halley's Comet",kind:"comet",clue:"Ice and dust travel in a long orbit; a tail can appear near the Sun.",clueAz:"Buz və toz uzun orbitdə hərəkət edir; Günəş yaxınlığında quyruq görünə bilər.",roboGuess:"planet" as Kind,fact:"A comet is mostly ice and dust; it can develop a tail near the Sun.",factAz:"Komet əsasən buz və tozdan ibarətdir; Günəşə yaxınlaşdıqda quyruğu görünə bilər."},
+ {name:"Earth",kind:"planet",clue:"An ocean-covered world travels around our star.",clueAz:"Okeanlarla örtülü bir dünya ulduzumuzun ətrafında fırlanır.",roboGuess:"planet" as Kind,fact:"Earth is a planet that orbits the Sun.",factAz:"Yer Günəşin ətrafında dövr edən planetdir."},
+ {name:"Sirius",kind:"star",clue:"This distant bright point creates the light we see.",clueAz:"Bu uzaq parlaq cisim gördüyümüz işığı özü yaradır.",roboGuess:"planet" as Kind,fact:"Sirius is a star that shines with its own light.",factAz:"Sirius öz işığı ilə parlayan ulduzdur."},
+ {name:"Comet Encke",kind:"comet",clue:"A small icy body follows a repeating orbit and sheds dust near the Sun.",clueAz:"Kiçik buzlu cisim təkrarlanan orbitdə hərəkət edir və Günəş yaxınlığında toz buraxır.",roboGuess:"comet" as Kind,fact:"Comet Encke is a comet, not a planet, even though it orbits the Sun.",factAz:"Enke kometi Günəşin ətrafında dövr etsə də, planet deyil, kometdir."}
 ] as const;
 type Kind="planet"|"star"|"comet";
 const labels:Record<Kind,{en:string;az:string}>={planet:{en:"Planet",az:"Planet"},star:{en:"Star",az:"Ulduz"},comet:{en:"Comet",az:"Komet"}};
@@ -29,12 +29,19 @@ function RoboMission({language,onComplete}:{language:Language;onComplete:()=>voi
  const question=spaceObjects[index];const ok=response===question.kind;
  const choose=(kind:Kind)=>{if(response!==null)return;setResponse(kind);if(kind===question.kind)setCorrect(c=>c+1)};
  const next=()=>{if(index===spaceObjects.length-1){setFinished(true);onComplete()}else{setIndex(n=>n+1);setResponse(null)}};
- if(finished)return <div className="mission-finish"><Sparkles size={32}/><h3>{language==="en"?"The observatory can see again":"Rəsədxana yenidən görür"}</h3><p>{language==="en"?`You tested Robo on ${spaceObjects.length} objects and learned from its mistakes. Correct: ${correct} / ${spaceObjects.length}.`:`Robo-nu ${spaceObjects.length} nümunə ilə sınadın. Düzgün cavablar: ${correct} / ${spaceObjects.length}.`}</p><button className="secondary-quest" onClick={()=>{setIndex(0);setCorrect(0);setResponse(null);setFinished(false)}}>{language==="en"?"Try another round":"Yenidən sına"} <RotateCcw size={15}/></button></div>;
+ if(finished)return <div className="mission-finish"><Sparkles size={32}/>
+   <h3>{language==="en"?"Six observations, six chances to learn.":"Altı müşahidə, altı öyrənmə fürsəti."}</h3>
+   <p>{language==="en"?`You labeled ${spaceObjects.length} observations, including tricky cases. Your first answers matched ${correct} of them. The evidence matters more than the score.`:`${spaceObjects.length} müşahidəyə etiket verdin. İlkin cavablarının ${correct}-i uyğun idi. Ən vacibi səbəbini başa düşməkdir.`}</p>
+   <button className="secondary-quest" onClick={()=>{setIndex(0);setCorrect(0);setResponse(null);setFinished(false)}}>{language==="en"?"Try different choices":"Başqa seçimlərlə sına"} <RotateCcw size={15}/></button>
+ </div>;
  return <>
-  <div className="quest-progress"><span>{language==="en"?"OBJECT IDENTIFICATION":"OBYEKTİN TANINMASI"}</span><span>{index+1} / {spaceObjects.length}</span></div>
-  <div className="classification-card"><span className="classification-glyph">{question.kind==="planet"?"◉":question.kind==="star"?"✶":"☄"}</span><strong>{question.name}</strong><small>{language==="en"?"What should Robo call this?":"Robo bunu necə adlandırmalıdır?"}</small></div>
+  <div className="quest-progress"><span>{language==="en"?"ROBO'S OBSERVATION LOG":"ROBO-NUN MÜŞAHİDƏ JURNALI"}</span><span>{index+1} / {spaceObjects.length}</span></div>
+  <div className="robo-readout"><span className="robo-readout-icon">◉</span><span>{language==="en"?"ROBO'S FIRST GUESS":"ROBO-NUN İLK TƏXMİNİ"} <strong>{language==="en"?labels[question.roboGuess].en:labels[question.roboGuess].az}</strong></span></div>
+  <div className="classification-card"><span className="classification-glyph">✧</span><strong>{question.name}</strong><p className="observation-clue">{language==="en"?question.clue:question.clueAz}</p><small>{language==="en"?"Is Robo right? Which label fits the evidence?":"Robo haqlıdır? Hansı etiket dəlilə uyğundur?"}</small></div>
   <div className="answer-grid">{(["planet","star","comet"] as Kind[]).map(kind=><button key={kind} disabled={response!==null} className={response===kind?(ok?"right":"wrong"):""} onClick={()=>choose(kind)}>{language==="en"?labels[kind].en:labels[kind].az}</button>)}</div>
-  {response!==null&&<div className={"answer-feedback "+(ok?"right":"wrong")}><strong>{ok?(language==="en"?"Exactly.":"Düzdür."):(language==="en"?"Good experiment—let's correct the label.":"Gözəl cəhd—etiketi düzəldək.")}</strong><p>{language==="en"?question.fact:question.factAz}</p><button onClick={next}>{index===spaceObjects.length-1?(language==="en"?"Finish mission":"Missiyanı bitir"):(language==="en"?"Next observation":"Növbəti müşahidə")} <ArrowRight size={14}/></button></div>}
+  {response!==null&&<div className={"answer-feedback "+(ok?"right":"wrong")}><strong>{ok?(language==="en"?"Good observation.":"Yaxşı müşahidədir."):(language==="en"?"Let's revise the label using the evidence.":"Dəlilə əsaslanaraq etiketi düzəldək.")}</strong><p>{language==="en"?question.fact:question.factAz}</p>
+     <small className="robo-practice-note">{language==="en"?"This adds a labeled example to Robo's practice notebook. No real AI model is trained in this exercise.":"Bu, Robo-nun məşq dəftərinə etiketli nümunə əlavə edir. Bu məşqdə real AI modeli öyrədilmir."}</small>
+     <button onClick={next}>{index===spaceObjects.length-1?(language==="en"?"Reflect on the mission":"Missiya barədə düşün"):(language==="en"?"Next observation":"Növbəti müşahidə")} <ArrowRight size={14}/></button></div>}
  </>;
 }
 function GravityMission({language,onComplete}:{language:Language;onComplete:()=>void}){
