@@ -43,11 +43,13 @@ type QuestEvidence = { week: number; kind: "experiment"|"model"|"art"|"story"|"p
 
 Do not store child's personal data in local storage for long-term use. Plan permissions, safeguarding, and parental/guardian controls before enabling uploads or profiles.
 
-## Demo UI acceptance checks
+## Product acceptance checks (revised)
 
-- Four worlds remain separate at Stage 0.
-- Slider 0–12 shows corresponding world growth and bridge unlocks.
-- First complete path appears at 3; remaining at 6, 9 and 12.
-- Exactly one path activates at each milestone; no path falsely glows as finished.
-- Stage 12 reveals the Hub and a full connected loop.
-- Reduced motion: no essential information relies on animation; allow skipping cinematic flights.
+The earlier prototype-week slider was **intentionally removed** at the user's request; do not restore it to the child-facing UI.
+
+- Four worlds remain independent and their paths visibly dormant until mentor-confirmed group milestones.
+- At Weeks 3, 6, 9 and 12, **exactly one** named connection activates as the class verifies its shared discoveries.
+- At Week 12 the network visually closes and the Builder's Hub appears in the center.
+- In-session practice on `/space` is separate from durable class progression. A learner receives feedback, reflects in a Discovery Journal, and sees a **local practice effect**. That does not award class credentials or unlock the real Sky Path.
+- Reduced-motion and WebGL fallback: all essential story and mission actions remain available without cinematic motion.
+- First-time cutscene: an optional skippable, subtitled cinematic sequence, not a progress-control surface.
