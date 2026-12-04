@@ -14,7 +14,7 @@ import SpaceWorld from "./SpaceWorld";
  * Source explicitly provides this R3F loading URL.
  * The fallback ensures explorer remains functional if upstream is unavailable.
  */
-const MODEL_URL="https://3d.verdagris.com/assets/lunar-base-scene/model.glb";
+const MODEL_URL="/api/assets/lunar-base";
 
 function LunarArchitecture({stage}:{stage:number}){
   const {scene}=useGLTF(MODEL_URL);
