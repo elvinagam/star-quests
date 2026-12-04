@@ -67,7 +67,7 @@ export const STYLES: Record<StyleId, ArtDirection> = {
     path: { dormant: "#3b4652", awake: "#9fe7ff" },
     planet: { color: "#21556b", atmosphere: "#7fd6ff", ring: null },
     bloom: { intensity: 1.2, threshold: 0.7 },
-    grain: 0.16,
+    grain: 0.07,
     vignette: 0.7,
     exposure: 1.05,
     stars: 4200,

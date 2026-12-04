@@ -128,9 +128,9 @@ export function SkyPath() {
   const { art, motion, reducedMotion } = ctx;
   const geo = useMemo(() => rockGeometry(3), []);
   const curve = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(2.7, -0.35, -2.1), new THREE.Vector3(5.0, -0.05, -4.3),
-    new THREE.Vector3(8.0, 0.5, -7.0), new THREE.Vector3(11.4, 1.1, -10.0),
-    new THREE.Vector3(14.4, 1.8, -12.6),
+    new THREE.Vector3(2.5, -0.35, -2.2), new THREE.Vector3(3.6, -0.05, -5.4),
+    new THREE.Vector3(4.5, 0.5, -9.2), new THREE.Vector3(5.2, 1.1, -13.4),
+    new THREE.Vector3(5.8, 1.7, -17.8),
   ]), []);
   const N = 11;
   const stones = useMemo(() => Array.from({ length: N }, (_, i) => {
@@ -211,7 +211,7 @@ export function DistantWorlds() {
   const ctx = useScene();
   const { art, reducedMotion } = ctx;
   const worlds = useMemo(() => [
-    { pos: [16, 2.2, -14] as const, tint: "#3fb7c9", seed: 11, scale: 0.42 },  // Ocean — where the Sky Path points
+    { pos: [6.6, 2.4, -24] as const, tint: "#3fb7c9", seed: 11, scale: 0.5 },  // Ocean — where the Sky Path points
     { pos: [-17, 4.5, -20] as const, tint: "#f0b35e", seed: 23, scale: 0.36 }, // Future City
     { pos: [-6, -5.5, -26] as const, tint: "#e88aa8", seed: 37, scale: 0.32 }, // Young Innovators
   ], []);
