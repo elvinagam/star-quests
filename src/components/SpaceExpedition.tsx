@@ -14,12 +14,12 @@ const learning:Record<Mission,{num:string;en:string;az:string;intro:string;intro
 };
 
 const spaceObjects=[
- {name:"Mars",kind:"planet",fact:"Mars orbits a star and does not produce its own light."},
- {name:"The Sun",kind:"star",fact:"The Sun produces its own light and energy."},
- {name:"Halley's Comet",kind:"comet",fact:"A comet is mostly ice and dust; it can develop a tail near the Sun."},
- {name:"Earth",kind:"planet",fact:"Earth is a planet that orbits the Sun."},
- {name:"Sirius",kind:"star",fact:"Sirius is a star that shines with its own light."},
- {name:"Comet Encke",kind:"comet",fact:"Comet Encke is a comet, not a planet, even though it orbits the Sun."}
+ {name:"Mars",kind:"planet",fact:"Mars orbits a star and does not produce its own light.",factAz:"Mars ulduzun ətrafında dövr edir və öz işığını yaratmır."},
+ {name:"The Sun",kind:"star",fact:"The Sun produces its own light and energy.",factAz:"Günəş öz işığını və enerjisini yaradan ulduzdur."},
+ {name:"Halley's Comet",kind:"comet",fact:"A comet is mostly ice and dust; it can develop a tail near the Sun.",factAz:"Komet əsasən buz və tozdan ibarətdir; Günəşə yaxınlaşdıqda quyruğu görünə bilər."},
+ {name:"Earth",kind:"planet",fact:"Earth is a planet that orbits the Sun.",factAz:"Yer Günəşin ətrafında dövr edən planetdir."},
+ {name:"Sirius",kind:"star",fact:"Sirius is a star that shines with its own light.",factAz:"Sirius öz işığı ilə parlayan ulduzdur."},
+ {name:"Comet Encke",kind:"comet",fact:"Comet Encke is a comet, not a planet, even though it orbits the Sun.",factAz:"Enke kometi Günəşin ətrafında dövr etsə də, planet deyil, kometdir."}
 ] as const;
 type Kind="planet"|"star"|"comet";
 const labels:Record<Kind,{en:string;az:string}>={planet:{en:"Planet",az:"Planet"},star:{en:"Star",az:"Ulduz"},comet:{en:"Comet",az:"Komet"}};
@@ -34,7 +34,7 @@ function RoboMission({language,onComplete}:{language:Language;onComplete:()=>voi
   <div className="quest-progress"><span>{language==="en"?"OBJECT IDENTIFICATION":"OBYEKTİN TANINMASI"}</span><span>{index+1} / {spaceObjects.length}</span></div>
   <div className="classification-card"><span className="classification-glyph">{question.kind==="planet"?"◉":question.kind==="star"?"✶":"☄"}</span><strong>{question.name}</strong><small>{language==="en"?"What should Robo call this?":"Robo bunu necə adlandırmalıdır?"}</small></div>
   <div className="answer-grid">{(["planet","star","comet"] as Kind[]).map(kind=><button key={kind} disabled={response!==null} className={response===kind?(ok?"right":"wrong"):""} onClick={()=>choose(kind)}>{language==="en"?labels[kind].en:labels[kind].az}</button>)}</div>
-  {response!==null&&<div className={"answer-feedback "+(ok?"right":"wrong")}><strong>{ok?(language==="en"?"Exactly.":"Düzdür."):(language==="en"?"Good experiment—let's correct the label.":"Gözəl cəhd—etiketi düzəldək.")}</strong><p>{question.fact}</p><button onClick={next}>{index===spaceObjects.length-1?(language==="en"?"Finish mission":"Missiyanı bitir"):(language==="en"?"Next observation":"Növbəti müşahidə")} <ArrowRight size={14}/></button></div>}
+  {response!==null&&<div className={"answer-feedback "+(ok?"right":"wrong")}><strong>{ok?(language==="en"?"Exactly.":"Düzdür."):(language==="en"?"Good experiment—let's correct the label.":"Gözəl cəhd—etiketi düzəldək.")}</strong><p>{language==="en"?question.fact:question.factAz}</p><button onClick={next}>{index===spaceObjects.length-1?(language==="en"?"Finish mission":"Missiyanı bitir"):(language==="en"?"Next observation":"Növbəti müşahidə")} <ArrowRight size={14}/></button></div>}
  </>;
 }
 function GravityMission({language,onComplete}:{language:Language;onComplete:()=>void}){
@@ -130,7 +130,7 @@ export default function SpaceExpedition(){
       {id:"gravity",en:"Gravity Lab",az:"Cazibə",icon:"◌"},
       {id:"rover",en:"Rover Bay",az:"Rover",icon:"⌁"}] as const).map(n=><button key={n.id} onClick={()=>choose(n.id)} className={station===n.id?"selected":""}><span className="nav-symbol">{n.icon}</span><span>{isAz?n.az:n.en}</span>{n.id!=="overview"&&completed.includes(n.id)&&<Check size={12}/>}</button>)}
   </nav>
-  <div className="expedition-bottom"><span>{isAz?"Sürüklə: fırlat · Siçan çarxı: yaxınlaş · 1–3: məntəqələr":"Drag to orbit · Scroll to zoom · 1–3 for locations"}</span><span>{completed.length} / 3 {isAz?"kəşf tamamlandı":"discoveries completed"}</span></div>
+  <div className="expedition-bottom"><span>{isAz?"Sürüklə: fırlat · Siçan çarxı: yaxınlaş · 1–3: məntəqələr":"Drag to orbit · Scroll/pinch to zoom · 1–3 for locations"}</span><span>{completed.length} / 3 {isAz?"kəşf tamamlandı":"discoveries completed"}</span></div>
   {mission&&<div className="expedition-panel-layer" onMouseDown={e=>{if(e.target===e.currentTarget)setMission(null)}}>
    <aside className="expedition-panel" aria-label={headerLabel}>
      <div className="panel-close-row"><span>{isAz?"KƏŞF MISSİYASI":"DISCOVERY MISSION"} · {learning[mission].num}</span><button onClick={()=>setMission(null)} aria-label="Close mission"><X size={20}/></button></div>
