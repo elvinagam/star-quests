@@ -10,10 +10,10 @@ import CinematicIntro from "./CinematicIntro";
 type WorldId = "space" | "ocean" | "city" | "invent";
 type Language = "en" | "az";
 const worlds: {id:WorldId; icon:string; color:string; name:string; az:string; weeks:string; desc:string; descAz:string; position:[number,number,number]; scale:number}[] = [
-  {id:"space",icon:"🚀",color:"#e1a5ff",name:"Space Explorers",az:"Kosmos Kəşfiyyatçıları",weeks:"01—03",desc:"Teach Robo · Explore gravity · Build a rover",descAz:"Robo-ya öyrət · Cazibəni kəşf et · Rover yarat",position:[-5.5,1.4,-1.6],scale:1.34},
-  {id:"ocean",icon:"🌊",color:"#6fe9ef",name:"Ocean Explorers",az:"Okean Kəşfiyyatçıları",weeks:"04—06",desc:"Discover sea life · Test buoyancy · Protect oceans",descAz:"Dəniz canlıları · Üzmə qüvvəsi · Okeanı qoru",position:[5.0,2.15,-3.4],scale:1.2},
-  {id:"city",icon:"🏙️",color:"#ffca89",name:"Future City",az:"Gələcəyin Şəhəri",weeks:"07—09",desc:"Understand energy · Design smarter cities",descAz:"Enerjini öyrən · Ağıllı şəhər dizayn et",position:[-3.6,-2.6,-3.2],scale:1.12},
-  {id:"invent",icon:"🛠️",color:"#ff8eb6",name:"Young Innovators",az:"Gənc İxtiraçılar",weeks:"10—12",desc:"Follow your curiosity · Create something new",descAz:"Marağını izlə · Yeni bir şey yarat",position:[4.7,-2.5,-1.1],scale:1.26},
+  {id:"space",icon:"✧",color:"#c6b2da",name:"Space Explorers",az:"Kosmos Kəşfiyyatçıları",weeks:"01—03",desc:"Teach Robo · Explore gravity · Build a rover",descAz:"Robo-ya öyrət · Cazibəni kəşf et · Rover yarat",position:[-5.5,1.4,-1.6],scale:1.34},
+  {id:"ocean",icon:"≈",color:"#83bbbc",name:"Ocean Explorers",az:"Okean Kəşfiyyatçıları",weeks:"04—06",desc:"Discover sea life · Test buoyancy · Protect oceans",descAz:"Dəniz canlıları · Üzmə qüvvəsi · Okeanı qoru",position:[5.0,2.15,-3.4],scale:1.2},
+  {id:"city",icon:"▥",color:"#d7b48a",name:"Future City",az:"Gələcəyin Şəhəri",weeks:"07—09",desc:"Understand energy · Design smarter cities",descAz:"Enerjini öyrən · Ağıllı şəhər dizayn et",position:[-3.6,-2.6,-3.2],scale:1.12},
+  {id:"invent",icon:"◇",color:"#cdaebf",name:"Young Innovators",az:"Gənc İxtiraçılar",weeks:"10—12",desc:"Follow your curiosity · Create something new",descAz:"Marağını izlə · Yeni bir şey yarat",position:[4.7,-2.5,-1.1],scale:1.26},
 ];
 const worldMissions: Record<WorldId,{en:string;az:string;detail:string;detailAz:string}[]> = {
   space:[
@@ -100,14 +100,14 @@ export default function StarQuests(){
     }
     {intro?<CinematicIntro language={language} step={cinematicStep} setStep={setCinematicStep} reducedMotion={reducedMotion} sound={sound} onToggleSound={toggleSound} onToggleLanguage={()=>setLanguage(v=>v==="en"?"az":"en")} onFinish={finishIntro} onEnterSpace={()=>{finishIntro();window.location.assign("/space")}}/>:<>
       {!world?<section className="map-heading">
-        <p className="eyebrow">✦ {label("WELCOME, EXPLORER","XOŞ GƏLDİN, KƏŞFİYYATÇI",language)}</p>
-        <h1>{label("Explore the","Dünyaları",language)} <em>{label("universe.","kəşf et.",language)}</em></h1>
-        <p>{label("Four worlds are waiting to grow. Explore, create, and watch new pathways connect them.","Dörd dünya sənin kəşflərinlə canlanır. Yeni yolların necə yarandığını izlə.",language)}</p>
+        <p className="eyebrow">✦ {label("THE DISCOVERY NETWORK","KƏŞF ŞƏBƏKƏSİ",language)}</p>
+        <h1>{label("The worlds are","Dünyalar",language)} <em>{label("waiting.","səni gözləyir.",language)}</em></h1>
+        <p>{label("Their paths have gone quiet. Each world has a story and a question. The first signal comes from Space.","Yollar səssizləşib. Hər dünyanın hekayəsi və sualı var. İlk siqnal Kosmosdan gəlir.",language)}</p>
       </section>:null}
       {!exploreView&&<div className="world-nav" aria-label={label("Choose a quest world","Missiya dünyasını seç",language)}>
         {worlds.map((item,index)=><button className={"world-card "+(selected===item.id?"active":"")} style={{"--accent":item.color} as CSSProperties} key={item.id} onClick={()=>{setSelected(item.id);setExploreView(false)}}>
           <span className="world-symbol">{item.icon}</span>
-          <span className="world-copy"><span className="world-index">{label("WORLD","DÜNYA",language)} 0{index+1} <span>·</span> {label("WEEKS","HƏFTƏ",language)} {item.weeks}</span><strong>{language==="az"?item.az:item.name}</strong><small>{language==="az"?item.descAz:item.desc}</small></span>
+          <span className="world-copy"><span className="world-index">{label("CHAPTER","FƏSİL",language)} 0{index+1} <span>·</span> {item.id==="space"?label("FIRST SIGNAL","İLK SİQNAL",language):label("STORY AWAITS","HEKAYƏ GÖZLƏYİR",language)}</span><strong>{language==="az"?item.az:item.name}</strong><small>{language==="az"?item.descAz:item.desc}</small></span>
           <ArrowRight className="world-arrow" size={17}/>
         </button>)}
       </div>}
