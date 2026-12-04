@@ -192,7 +192,7 @@ function windowTexture(seed: number) {
     const r = rnd();
     if (r < 0.62) continue;
     g.fillStyle = r > 0.9 ? "#bfe3ff" : r > 0.75 ? "#ffe3b3" : "#ffc77d";
-    g.fillRect(x, y, 5, 4);
+    g.fillRect(x + 1, y + 1, 4, 3);
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -220,10 +220,10 @@ export function CityWorld({ film, high }: { film: Film; high: boolean }) {
   const HEIGHTS = [7, 11, 16, 22, 30, 40];
   const classes = useMemo(() => HEIGHTS.map((h, k) => {
     const tex = windowTexture(11 + k * 97);
-    tex.repeat.set(0.45, h / 56);
+    tex.repeat.set(0.8, h / 40);
     return {
       h, geo: new THREE.BoxGeometry(1, h, 1).translate(0, h / 2, 0),
-      mat: new THREE.MeshStandardMaterial({ color: "#1a1f27", metalness: 0.55, roughness: 0.38, emissive: "#ffffff", emissiveMap: tex, emissiveIntensity: 0 }),
+      mat: new THREE.MeshStandardMaterial({ color: "#2a313c", metalness: 0.7, roughness: 0.3, emissive: "#ffffff", emissiveMap: tex, emissiveIntensity: 0 }),
       items: towers.filter(t => t.cls === k),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
